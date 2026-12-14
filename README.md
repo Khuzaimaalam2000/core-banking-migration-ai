@@ -4,7 +4,7 @@ An agentic AI copilot for one of banking's riskiest IT projects: moving customer
 
 Claude profiles the legacy data, **runs its own read-only SQL queries to test its assumptions**, proposes field mappings with calibrated confidence, and sends anything uncertain to a human reviewer. Nothing becomes migration SQL until every flagged mapping has a recorded decision. The migrated data is then reconciled the way a bank would check it: row counts, financial control totals and referential integrity.
 
-**Live demo:** _add your Streamlit link here_ · **Stack:** Python, Claude API, DuckDB, Pydantic, Streamlit · All data is synthetic.
+**[Live demo](https://core-banking-migration-ai-2e96pwbeocxd2udzfvzpxg.streamlit.app/)** · **Stack:** Python, Claude API, DuckDB, Pydantic, Streamlit · All data is synthetic.
 
 ---
 
