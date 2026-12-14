@@ -1,0 +1,38 @@
+{
+  "customer.gender": {
+    "target": "customer.gender",
+    "decision": "approved",
+    "reviewer": "Khuzaima",
+    "comment": "",
+    "timestamp": "2026-12-14T20:48:18+00:00",
+    "proposal_version": "2026-12-14T20:42:41+00:00",
+    "model_confidence": 0.7,
+    "original_rule": "Trim/uppercase. 'M','MALE','1' -> 'M'; 'F','FEMALE','2' -> 'F'; 'O','X' -> 'O'. Any other value -> 'O' (none seen).",
+    "original_source_columns": [
+      "CUSTMAST.SEX"
+    ],
+    "rule": "Trim/uppercase. 'M','MALE','1' -> 'M'; 'F','FEMALE','2' -> 'F'; 'O','X' -> 'O'. Any other value -> 'O' (none seen).",
+    "source_columns": [
+      "CUSTMAST.SEX"
+    ],
+    "transform_type": "code_lookup"
+  },
+  "account.customer_id": {
+    "target": "account.customer_id",
+    "decision": "approved",
+    "reviewer": "Khuzaima",
+    "comment": "",
+    "timestamp": "2026-12-14T20:48:27+00:00",
+    "proposal_version": "2026-12-14T20:42:41+00:00",
+    "model_confidence": 0.6,
+    "original_rule": "'CU' || LPAD(CAST(CUST_NO AS VARCHAR), 6, '0'), as per the decided customer key format.",
+    "original_source_columns": [
+      "ACCTMAST.CUST_NO"
+    ],
+    "rule": "'CU' || LPAD(CAST(CUST_NO AS VARCHAR), 6, '0'), as per the decided customer key format.",
+    "source_columns": [
+      "ACCTMAST.CUST_NO"
+    ],
+    "transform_type": "format"
+  }
+}

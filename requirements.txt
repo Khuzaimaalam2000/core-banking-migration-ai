@@ -1,0 +1,9 @@
+pandas
+duckdb
+faker
+pydantic
+rapidfuzz
+streamlit
+anthropic
+python-dotenv
+pytest

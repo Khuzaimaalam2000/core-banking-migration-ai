@@ -1,0 +1,350 @@
+{
+  "reconciliation": {
+    "tables": {
+      "customer": {
+        "legacy_rows": 2040,
+        "migrated_rows": 2000,
+        "excluded_rows": 40,
+        "excluded_known_issues": 40,
+        "unexpected_exclusions": [],
+        "unexpected_exclusion_count": 0,
+        "known_issues_not_excluded": [],
+        "rows_not_from_legacy": 0,
+        "control_totals": [],
+        "passed": true
+      },
+      "account": {
+        "legacy_rows": 3129,
+        "migrated_rows": 3099,
+        "excluded_rows": 30,
+        "excluded_known_issues": 30,
+        "unexpected_exclusions": [],
+        "unexpected_exclusion_count": 0,
+        "known_issues_not_excluded": [],
+        "rows_not_from_legacy": 0,
+        "control_totals": [
+          {
+            "check": "Balance total",
+            "legacy": 19864380.18,
+            "migrated": 19864380.18,
+            "matches": true
+          }
+        ],
+        "passed": true
+      },
+      "loan": {
+        "legacy_rows": 601,
+        "migrated_rows": 601,
+        "excluded_rows": 0,
+        "excluded_known_issues": 0,
+        "unexpected_exclusions": [],
+        "unexpected_exclusion_count": 0,
+        "known_issues_not_excluded": [],
+        "rows_not_from_legacy": 0,
+        "control_totals": [
+          {
+            "check": "Principal total",
+            "legacy": 77994643.39,
+            "migrated": 77994643.39,
+            "matches": true
+          },
+          {
+            "check": "Outstanding total",
+            "legacy": 43694187.86,
+            "migrated": 43694187.86,
+            "matches": true
+          }
+        ],
+        "passed": true
+      },
+      "transaction": {
+        "legacy_rows": 22401,
+        "migrated_rows": 22401,
+        "excluded_rows": 0,
+        "excluded_known_issues": 0,
+        "unexpected_exclusions": [],
+        "unexpected_exclusion_count": 0,
+        "known_issues_not_excluded": [],
+        "rows_not_from_legacy": 0,
+        "control_totals": [
+          {
+            "check": "Net amount",
+            "legacy": -4561174.9,
+            "migrated": -4561174.9,
+            "matches": true
+          },
+          {
+            "check": "Gross amount",
+            "legacy": 63594812.32,
+            "migrated": 63594812.32,
+            "matches": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    "integrity": [
+      {
+        "check": "account.customer_id -> customer.customer_id",
+        "orphans": 0,
+        "passed": true
+      },
+      {
+        "check": "loan.customer_id -> customer.customer_id",
+        "orphans": 0,
+        "passed": true
+      },
+      {
+        "check": "transaction.account_id -> account.account_id",
+        "orphans": 0,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "field_level": {
+    "tables": {
+      "customer": {
+        "rows_compared": 2000,
+        "missing_rows": 0,
+        "extra_rows": 0,
+        "columns": [
+          {
+            "column": "first_name",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "last_name",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "date_of_birth",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "gender",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "nationality",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "residence_country",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "email",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "phone",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "kyc_status",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "onboarding_date",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "branch_code",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          }
+        ]
+      },
+      "account": {
+        "rows_compared": 3099,
+        "missing_rows": 0,
+        "extra_rows": 0,
+        "columns": [
+          {
+            "column": "customer_id",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "product_category",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "currency",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "working_balance",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "opening_date",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "account_status",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "branch_code",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          }
+        ]
+      },
+      "loan": {
+        "rows_compared": 601,
+        "missing_rows": 0,
+        "extra_rows": 0,
+        "columns": [
+          {
+            "column": "customer_id",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "product_type",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "principal_amount",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "outstanding_balance",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "interest_rate",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "currency",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "start_date",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "maturity_date",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "loan_status",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          }
+        ]
+      },
+      "transaction": {
+        "rows_compared": 22401,
+        "missing_rows": 0,
+        "extra_rows": 0,
+        "columns": [
+          {
+            "column": "account_id",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "booking_date",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "value_date",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "amount",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "direction",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "currency",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "transaction_type",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          },
+          {
+            "column": "narrative",
+            "match_pct": 100.0,
+            "mismatches": 0,
+            "examples": []
+          }
+        ]
+      }
+    },
+    "field_accuracy_pct": 100.0,
+    "fields_compared": 228310,
+    "fields_wrong": 0
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "description": "Answer key: the correct legacy-to-target mapping. Used only to score the AI's proposed mappings, never shown to the model.",
+  "table_mappings": {
+    "customer": "CUSTMAST",
+    "account": "ACCTMAST",
+    "loan": "LNMAST",
+    "transaction": "TXNHIST"
+  },
+  "column_mappings": [
+    {
+      "target": "customer.customer_id",
+      "source": [
+        "CUSTMAST.CUST_NO"
+      ],
+      "transform": "format",
+      "rule": "'CU' || CUST_NO"
+    },
+    {
+      "target": "customer.first_name",
+      "source": [
+        "CUSTMAST.CUST_NM1"
+      ],
+      "transform": "split_name",
+      "rule": "Trim; if it contains a comma the format is 'LAST, FIRST', otherwise 'First Last'; take the first name; Title Case"
+    },
+    {
+      "target": "customer.last_name",
+      "source": [
+        "CUSTMAST.CUST_NM1"
+      ],
+      "transform": "split_name",
+      "rule": "Same split as first_name; take the last name; Title Case"
+    },
+    {
+      "target": "customer.date_of_birth",
+      "source": [
+        "CUSTMAST.DOB"
+      ],
+      "transform": "parse_date",
+      "rule": "Mixed formats: YYYY-MM-DD, DD/MM/YYYY, YYYYMMDD; null stays null"
+    },
+    {
+      "target": "customer.gender",
+      "source": [
+        "CUSTMAST.SEX"
+      ],
+      "transform": "code_lookup",
+      "rule": "M/Male/1 -> M; F/Female/2 -> F; O/X -> O"
+    },
+    {
+      "target": "customer.nationality",
+      "source": [
+        "CUSTMAST.NATL"
+      ],
+      "transform": "code_lookup",
+      "rule": "Free-text country -> ISO alpha-2 (e.g. UAE -> AE, KSA -> SA, UK -> GB)"
+    },
+    {
+      "target": "customer.residence_country",
+      "source": [
+        "CUSTMAST.RES_CTRY"
+      ],
+      "transform": "code_lookup",
+      "rule": "Free-text country -> ISO alpha-2"
+    },
+    {
+      "target": "customer.email",
+      "source": [
+        "CUSTMAST.EMAIL_ADDR"
+      ],
+      "transform": "normalize",
+      "rule": "lower(trim(EMAIL_ADDR))"
+    },
+    {
+      "target": "customer.phone",
+      "source": [
+        "CUSTMAST.PH_NO"
+      ],
+      "transform": "normalize",
+      "rule": "Keep digits, take the last 10, prefix '+1'"
+    },
+    {
+      "target": "customer.kyc_status",
+      "source": [
+        "CUSTMAST.KYC_FLG"
+      ],
+      "transform": "code_lookup",
+      "rule": "upper(trim()): Y -> VERIFIED, P -> PENDING, E -> EXPIRED"
+    },
+    {
+      "target": "customer.onboarding_date",
+      "source": [
+        "CUSTMAST.OPN_DT"
+      ],
+      "transform": "parse_date",
+      "rule": "Integer YYYYMMDD"
+    },
+    {
+      "target": "customer.branch_code",
+      "source": [
+        "CUSTMAST.BR_CD"
+      ],
+      "transform": "format",
+      "rule": "'BR' || lpad(BR_CD, 3, '0')"
+    },
+    {
+      "target": "account.account_id",
+      "source": [
+        "ACCTMAST.ACCT_NO"
+      ],
+      "transform": "cast",
+      "rule": "CAST(ACCT_NO AS VARCHAR)"
+    },
+    {
+      "target": "account.customer_id",
+      "source": [
+        "ACCTMAST.CUST_NO"
+      ],
+      "transform": "format",
+      "rule": "'CU' || CUST_NO"
+    },
+    {
+      "target": "account.product_category",
+      "source": [
+        "ACCTMAST.ACCT_TYP_CD"
+      ],
+      "transform": "code_lookup",
+      "rule": "CA/01 -> CURRENT; SA/02 -> SAVINGS; TD/03 -> TERM_DEPOSIT"
+    },
+    {
+      "target": "account.currency",
+      "source": [
+        "ACCTMAST.CCY"
+      ],
+      "transform": "code_lookup",
+      "rule": "upper(); ISO numeric -> alpha (840 USD, 826 GBP, 784 AED, 586 PKR, 682 SAR, 978 EUR)"
+    },
+    {
+      "target": "account.working_balance",
+      "source": [
+        "ACCTMAST.CUR_BAL_MINOR"
+      ],
+      "transform": "unit_conversion",
+      "rule": "CUR_BAL_MINOR / 100 (cents -> major units). Using CCY to look up the currency's minor-unit exponent (ISO 4217) is also correct and more robust.",
+      "also_accept": [
+        [
+          "ACCTMAST.CUR_BAL_MINOR",
+          "ACCTMAST.CCY"
+        ]
+      ]
+    },
+    {
+      "target": "account.opening_date",
+      "source": [
+        "ACCTMAST.OPN_DT"
+      ],
+      "transform": "parse_date",
+      "rule": "DD-MON-YYYY, e.g. 14-DEC-2019"
+    },
+    {
+      "target": "account.account_status",
+      "source": [
+        "ACCTMAST.STAT_CD"
+      ],
+      "transform": "code_lookup",
+      "rule": "upper(): A -> ACTIVE, D -> DORMANT, C -> CLOSED"
+    },
+    {
+      "target": "account.branch_code",
+      "source": [
+        "ACCTMAST.BR_CD"
+      ],
+      "transform": "format",
+      "rule": "'BR' || lpad(BR_CD, 3, '0')"
+    },
+    {
+      "target": "loan.loan_id",
+      "source": [
+        "LNMAST.LN_REF"
+      ],
+      "transform": "normalize",
+      "rule": "trim(LN_REF)"
+    },
+    {
+      "target": "loan.customer_id",
+      "source": [
+        "LNMAST.CUST_NO"
+      ],
+      "transform": "format",
+      "rule": "'CU' || CUST_NO"
+    },
+    {
+      "target": "loan.product_type",
+      "source": [
+        "LNMAST.LN_PROD"
+      ],
+      "transform": "code_lookup",
+      "rule": "PL -> PERSONAL, HL -> MORTGAGE (home loan), AL -> AUTO"
+    },
+    {
+      "target": "loan.principal_amount",
+      "source": [
+        "LNMAST.ORIG_AMT"
+      ],
+      "transform": "direct",
+      "rule": "ORIG_AMT (already major units)"
+    },
+    {
+      "target": "loan.outstanding_balance",
+      "source": [
+        "LNMAST.OS_AMT"
+      ],
+      "transform": "direct",
+      "rule": "OS_AMT (already major units)"
+    },
+    {
+      "target": "loan.interest_rate",
+      "source": [
+        "LNMAST.INT_RT"
+      ],
+      "transform": "unit_conversion",
+      "rule": "INT_RT * 100 (fraction -> percent)"
+    },
+    {
+      "target": "loan.currency",
+      "source": [
+        "LNMAST.CCY_CD"
+      ],
+      "transform": "code_lookup",
+      "rule": "Same currency normalization as account.currency"
+    },
+    {
+      "target": "loan.start_date",
+      "source": [
+        "LNMAST.DISB_DT"
+      ],
+      "transform": "parse_date",
+      "rule": "YYYY-MM-DD"
+    },
+    {
+      "target": "loan.maturity_date",
+      "source": [
+        "LNMAST.DISB_DT",
+        "LNMAST.TENOR_MTHS"
+      ],
+      "transform": "derived",
+      "rule": "DISB_DT + TENOR_MTHS months"
+    },
+    {
+      "target": "loan.loan_status",
+      "source": [
+        "LNMAST.WO_FLG",
+        "LNMAST.OS_AMT",
+        "LNMAST.DPD"
+      ],
+      "transform": "derived",
+      "rule": "WO_FLG='Y' -> WRITTEN_OFF; else OS_AMT=0 -> CLOSED; else DPD>0 -> OVERDUE; else CURRENT"
+    },
+    {
+      "target": "transaction.transaction_id",
+      "source": [
+        "TXNHIST.TXN_SEQ"
+      ],
+      "transform": "cast",
+      "rule": "CAST(TXN_SEQ AS VARCHAR)"
+    },
+    {
+      "target": "transaction.account_id",
+      "source": [
+        "TXNHIST.ACCT_NO"
+      ],
+      "transform": "cast",
+      "rule": "CAST(ACCT_NO AS VARCHAR)"
+    },
+    {
+      "target": "transaction.booking_date",
+      "source": [
+        "TXNHIST.POST_DT"
+      ],
+      "transform": "parse_date",
+      "rule": "Integer YYYYMMDD"
+    },
+    {
+      "target": "transaction.value_date",
+      "source": [
+        "TXNHIST.VAL_DT",
+        "TXNHIST.POST_DT"
+      ],
+      "transform": "derived",
+      "rule": "Parse VAL_DT (YYYYMMDD); if null use POST_DT"
+    },
+    {
+      "target": "transaction.amount",
+      "source": [
+        "TXNHIST.TXN_AMT"
+      ],
+      "transform": "derived",
+      "rule": "abs(TXN_AMT)"
+    },
+    {
+      "target": "transaction.direction",
+      "source": [
+        "TXNHIST.TXN_AMT"
+      ],
+      "transform": "derived",
+      "rule": "TXN_AMT < 0 -> DEBIT, else CREDIT"
+    },
+    {
+      "target": "transaction.currency",
+      "source": [
+        "TXNHIST.CCY"
+      ],
+      "transform": "direct",
+      "rule": "CCY"
+    },
+    {
+      "target": "transaction.transaction_type",
+      "source": [
+        "TXNHIST.TXN_CD"
+      ],
+      "transform": "code_lookup",
+      "rule": "100 TRANSFER, 200 CASH, 300 CARD, 400 FEE, 500 INTEREST"
+    },
+    {
+      "target": "transaction.narrative",
+      "source": [
+        "TXNHIST.NARR1",
+        "TXNHIST.NARR2"
+      ],
+      "transform": "derived",
+      "rule": "NARR1 || coalesce(NARR2, '') with NO separator (text was split at a fixed 20-character boundary)"
+    }
+  ],
+  "unmapped_legacy_columns": [
+    "CUSTMAST.OLD_CUST_REF",
+    "CUSTMAST.FILLER_01",
+    "CUSTMAST.LST_MNT_USR",
+    "CUSTMAST.LST_MNT_DT",
+    "ACCTMAST.CHQ_BK_FLG",
+    "ACCTMAST.FILLER_01"
+  ]
+}

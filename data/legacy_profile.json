@@ -1,0 +1,2795 @@
+{
+  "ACCTMAST": {
+    "row_count": 3129,
+    "columns": [
+      {
+        "table": "ACCTMAST",
+        "column": "ACCT_NO",
+        "data_type": "BIGINT",
+        "row_count": 3129,
+        "null_pct": 0.0,
+        "distinct_count": 3129,
+        "top_values": [
+          {
+            "value": "1000000032",
+            "count": 1
+          },
+          {
+            "value": "1000000046",
+            "count": 1
+          },
+          {
+            "value": "1000000091",
+            "count": 1
+          },
+          {
+            "value": "1000000116",
+            "count": 1
+          },
+          {
+            "value": "1000000140",
+            "count": 1
+          },
+          {
+            "value": "1000000176",
+            "count": 1
+          },
+          {
+            "value": "1000000185",
+            "count": 1
+          },
+          {
+            "value": "1000000234",
+            "count": 1
+          }
+        ],
+        "sample_values": [
+          "1000043981",
+          "1000065615",
+          "1000031286",
+          "1000025056",
+          "1000043973",
+          "1000065343"
+        ],
+        "patterns": [
+          {
+            "pattern": "9999999999",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 10,
+        "length_max": 10,
+        "has_padding": false,
+        "min": "1000000032",
+        "max": "1000078816"
+      },
+      {
+        "table": "ACCTMAST",
+        "column": "CUST_NO",
+        "data_type": "BIGINT",
+        "row_count": 3129,
+        "null_pct": 0.0,
+        "distinct_count": 2030,
+        "top_values": [
+          {
+            "value": "100010",
+            "count": 3
+          },
+          {
+            "value": "100014",
+            "count": 3
+          },
+          {
+            "value": "100017",
+            "count": 3
+          },
+          {
+            "value": "100027",
+            "count": 3
+          },
+          {
+            "value": "100030",
+            "count": 3
+          },
+          {
+            "value": "100032",
+            "count": 3
+          },
+          {
+            "value": "100035",
+            "count": 3
+          },
+          {
+            "value": "100045",
+            "count": 3
+          }
+        ],
+        "sample_values": [
+          "101128",
+          "101657",
+          "100795",
+          "100635",
+          "101127",
+          "101652"
+        ],
+        "patterns": [
+          {
+            "pattern": "999999",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 6,
+        "length_max": 6,
+        "has_padding": false,
+        "min": "100000",
+        "max": "800029"
+      },
+      {
+        "table": "ACCTMAST",
+        "column": "ACCT_TYP_CD",
+        "data_type": "VARCHAR",
+        "row_count": 3129,
+        "null_pct": 0.0,
+        "distinct_count": 6,
+        "top_values": [
+          {
+            "value": "CA",
+            "count": 817
+          },
+          {
+            "value": "01",
+            "count": 748
+          },
+          {
+            "value": "SA",
+            "count": 624
+          },
+          {
+            "value": "02",
+            "count": 562
+          },
+          {
+            "value": "TD",
+            "count": 207
+          },
+          {
+            "value": "03",
+            "count": 171
+          }
+        ],
+        "sample_values": [
+          "02",
+          "SA",
+          "SA",
+          "SA",
+          "CA",
+          "02"
+        ],
+        "patterns": [
+          {
+            "pattern": "AA",
+            "share_pct": 50.2
+          },
+          {
+            "pattern": "99",
+            "share_pct": 49.8
+          }
+        ],
+        "length_min": 2,
+        "length_max": 2,
+        "has_padding": false
+      },
+      {
+        "table": "ACCTMAST",
+        "column": "CCY",
+        "data_type": "VARCHAR",
+        "row_count": 3129,
+        "null_pct": 0.0,
+        "distinct_count": 18,
+        "top_values": [
+          {
+            "value": "USD",
+            "count": 1512
+          },
+          {
+            "value": "GBP",
+            "count": 329
+          },
+          {
+            "value": "AED",
+            "count": 296
+          },
+          {
+            "value": "PKR",
+            "count": 216
+          },
+          {
+            "value": "SAR",
+            "count": 210
+          },
+          {
+            "value": "EUR",
+            "count": 164
+          },
+          {
+            "value": "usd",
+            "count": 144
+          },
+          {
+            "value": "840",
+            "count": 91
+          }
+        ],
+        "sample_values": [
+          "USD",
+          "AED",
+          "GBP",
+          "USD",
+          "USD",
+          "USD"
+        ],
+        "patterns": [
+          {
+            "pattern": "AAA",
+            "share_pct": 88.2
+          },
+          {
+            "pattern": "a+",
+            "share_pct": 8.0
+          },
+          {
+            "pattern": "999",
+            "share_pct": 3.8
+          }
+        ],
+        "length_min": 3,
+        "length_max": 3,
+        "has_padding": false
+      },
+      {
+        "table": "ACCTMAST",
+        "column": "CUR_BAL_MINOR",
+        "data_type": "BIGINT",
+        "row_count": 3129,
+        "null_pct": 0.0,
+        "distinct_count": 2967,
+        "top_values": [
+          {
+            "value": "0",
+            "count": 155
+          },
+          {
+            "value": "100189",
+            "count": 2
+          },
+          {
+            "value": "17556",
+            "count": 2
+          },
+          {
+            "value": "26556",
+            "count": 2
+          },
+          {
+            "value": "388712",
+            "count": 2
+          },
+          {
+            "value": "48313",
+            "count": 2
+          },
+          {
+            "value": "59170",
+            "count": 2
+          },
+          {
+            "value": "70714",
+            "count": 2
+          }
+        ],
+        "sample_values": [
+          "61287",
+          "338802",
+          "417004",
+          "22879",
+          "224932",
+          "2272137"
+        ],
+        "patterns": [
+          {
+            "pattern": "999999",
+            "share_pct": 52.8
+          },
+          {
+            "pattern": "99999",
+            "share_pct": 21.2
+          },
+          {
+            "pattern": "9999999",
+            "share_pct": 16.2
+          },
+          {
+            "pattern": "9",
+            "share_pct": 6.0
+          },
+          {
+            "pattern": "-999999",
+            "share_pct": 1.2
+          }
+        ],
+        "length_min": 1,
+        "length_max": 8,
+        "has_padding": false,
+        "min": "-197692",
+        "max": "21133895"
+      },
+      {
+        "table": "ACCTMAST",
+        "column": "OPN_DT",
+        "data_type": "VARCHAR",
+        "row_count": 3129,
+        "null_pct": 0.0,
+        "distinct_count": 2421,
+        "top_values": [
+          {
+            "value": "03-JUN-2025",
+            "count": 5
+          },
+          {
+            "value": "04-AUG-2025",
+            "count": 5
+          },
+          {
+            "value": "18-NOV-2025",
+            "count": 5
+          },
+          {
+            "value": "27-JUN-2026",
+            "count": 5
+          },
+          {
+            "value": "01-AUG-2025",
+            "count": 4
+          },
+          {
+            "value": "04-NOV-2020",
+            "count": 4
+          },
+          {
+            "value": "04-SEP-2025",
+            "count": 4
+          },
+          {
+            "value": "05-JUL-2018",
+            "count": 4
+          }
+        ],
+        "sample_values": [
+          "21-MAY-2013",
+          "08-SEP-2013",
+          "15-OCT-2025",
+          "18-MAY-2025",
+          "18-DEC-2024",
+          "30-SEP-2014"
+        ],
+        "patterns": [
+          {
+            "pattern": "99-AAA-9999",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 11,
+        "length_max": 11,
+        "has_padding": false
+      },
+      {
+        "table": "ACCTMAST",
+        "column": "STAT_CD",
+        "data_type": "VARCHAR",
+        "row_count": 3129,
+        "null_pct": 0.0,
+        "distinct_count": 6,
+        "top_values": [
+          {
+            "value": "A",
+            "count": 2461
+          },
+          {
+            "value": "D",
+            "count": 345
+          },
+          {
+            "value": "C",
+            "count": 146
+          },
+          {
+            "value": "a",
+            "count": 146
+          },
+          {
+            "value": "d",
+            "count": 22
+          },
+          {
+            "value": "c",
+            "count": 9
+          }
+        ],
+        "sample_values": [
+          "A",
+          "a",
+          "A",
+          "A",
+          "A",
+          "A"
+        ],
+        "patterns": [
+          {
+            "pattern": "A",
+            "share_pct": 94.5
+          },
+          {
+            "pattern": "a",
+            "share_pct": 5.5
+          }
+        ],
+        "length_min": 1,
+        "length_max": 1,
+        "has_padding": false
+      },
+      {
+        "table": "ACCTMAST",
+        "column": "BR_CD",
+        "data_type": "INTEGER",
+        "row_count": 3129,
+        "null_pct": 0.0,
+        "distinct_count": 12,
+        "top_values": [
+          {
+            "value": "3",
+            "count": 287
+          },
+          {
+            "value": "2",
+            "count": 284
+          },
+          {
+            "value": "12",
+            "count": 280
+          },
+          {
+            "value": "7",
+            "count": 275
+          },
+          {
+            "value": "9",
+            "count": 264
+          },
+          {
+            "value": "6",
+            "count": 261
+          },
+          {
+            "value": "4",
+            "count": 260
+          },
+          {
+            "value": "8",
+            "count": 254
+          }
+        ],
+        "sample_values": [
+          "4",
+          "7",
+          "8",
+          "3",
+          "6",
+          "9"
+        ],
+        "patterns": [
+          {
+            "pattern": "9",
+            "share_pct": 74.8
+          },
+          {
+            "pattern": "99",
+            "share_pct": 25.2
+          }
+        ],
+        "length_min": 1,
+        "length_max": 2,
+        "has_padding": false,
+        "min": "1",
+        "max": "12"
+      },
+      {
+        "table": "ACCTMAST",
+        "column": "CHQ_BK_FLG",
+        "data_type": "VARCHAR",
+        "row_count": 3129,
+        "null_pct": 50.0,
+        "distinct_count": 2,
+        "top_values": [
+          {
+            "value": "N",
+            "count": 815
+          },
+          {
+            "value": "Y",
+            "count": 750
+          }
+        ],
+        "sample_values": [
+          "N",
+          "Y",
+          "N",
+          "Y",
+          "N",
+          "N"
+        ],
+        "patterns": [
+          {
+            "pattern": "A",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 1,
+        "length_max": 1,
+        "has_padding": false
+      },
+      {
+        "table": "ACCTMAST",
+        "column": "FILLER_01",
+        "data_type": "VARCHAR",
+        "row_count": 3129,
+        "null_pct": 0.0,
+        "distinct_count": 1,
+        "top_values": [
+          {
+            "value": "",
+            "count": 3129
+          }
+        ],
+        "sample_values": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "patterns": [
+          {
+            "pattern": "",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 0,
+        "length_max": 0,
+        "has_padding": false
+      }
+    ]
+  },
+  "CUSTMAST": {
+    "row_count": 2040,
+    "columns": [
+      {
+        "table": "CUSTMAST",
+        "column": "CUST_NO",
+        "data_type": "BIGINT",
+        "row_count": 2040,
+        "null_pct": 0.0,
+        "distinct_count": 2040,
+        "top_values": [
+          {
+            "value": "100000",
+            "count": 1
+          },
+          {
+            "value": "100001",
+            "count": 1
+          },
+          {
+            "value": "100002",
+            "count": 1
+          },
+          {
+            "value": "100003",
+            "count": 1
+          },
+          {
+            "value": "100004",
+            "count": 1
+          },
+          {
+            "value": "100005",
+            "count": 1
+          },
+          {
+            "value": "100006",
+            "count": 1
+          },
+          {
+            "value": "100007",
+            "count": 1
+          }
+        ],
+        "sample_values": [
+          "101472",
+          "100187",
+          "100548",
+          "101022",
+          "101626",
+          "101769"
+        ],
+        "patterns": [
+          {
+            "pattern": "999999",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 6,
+        "length_max": 6,
+        "has_padding": false,
+        "min": "100000",
+        "max": "900039"
+      },
+      {
+        "table": "CUSTMAST",
+        "column": "CUST_NM1",
+        "data_type": "VARCHAR",
+        "row_count": 2040,
+        "null_pct": 0.0,
+        "distinct_count": 1983,
+        "top_values": [
+          {
+            "value": "Michael Brown",
+            "count": 3
+          },
+          {
+            "value": "  EVANS, PAUL ",
+            "count": 2
+          },
+          {
+            "value": "  Marie Moore ",
+            "count": 2
+          },
+          {
+            "value": "  Stephen Beck ",
+            "count": 2
+          },
+          {
+            "value": "Alexander Evans",
+            "count": 2
+          },
+          {
+            "value": "Amy Hurst",
+            "count": 2
+          },
+          {
+            "value": "April Powers",
+            "count": 2
+          },
+          {
+            "value": "Bobby Scott",
+            "count": 2
+          }
+        ],
+        "sample_values": [
+          "Breanna Moore",
+          "Helen Jones",
+          "HAWKINS, ROBERT",
+          "  Nathaniel Hansen ",
+          "GREEN, YOLANDA",
+          "GALLEGOS, GLENN"
+        ],
+        "patterns": [
+          {
+            "pattern": "A+, A+",
+            "share_pct": 54.8
+          },
+          {
+            "pattern": "Aa+ Aa+",
+            "share_pct": 31.0
+          },
+          {
+            "pattern": "  A+, A+ ",
+            "share_pct": 6.0
+          },
+          {
+            "pattern": "  Aa+ Aa+ ",
+            "share_pct": 4.8
+          },
+          {
+            "pattern": "A+, AAA",
+            "share_pct": 1.8
+          }
+        ],
+        "length_min": 8,
+        "length_max": 21,
+        "has_padding": true
+      },
+      {
+        "table": "CUSTMAST",
+        "column": "DOB",
+        "data_type": "VARCHAR",
+        "row_count": 2040,
+        "null_pct": 0.8,
+        "distinct_count": 1951,
+        "top_values": [
+          {
+            "value": "1988-02-04",
+            "count": 3
+          },
+          {
+            "value": "19880813",
+            "count": 3
+          },
+          {
+            "value": "01/07/1992",
+            "count": 2
+          },
+          {
+            "value": "03/11/1992",
+            "count": 2
+          },
+          {
+            "value": "04/04/1964",
+            "count": 2
+          },
+          {
+            "value": "06/05/1988",
+            "count": 2
+          },
+          {
+            "value": "06/09/1996",
+            "count": 2
+          },
+          {
+            "value": "08/01/1964",
+            "count": 2
+          }
+        ],
+        "sample_values": [
+          "2001-12-21",
+          "01/08/1982",
+          "19650823",
+          "1987-12-09",
+          "2006-03-23",
+          "1968-10-15"
+        ],
+        "patterns": [
+          {
+            "pattern": "99/99/9999",
+            "share_pct": 37.2
+          },
+          {
+            "pattern": "99999999",
+            "share_pct": 34.4
+          },
+          {
+            "pattern": "9999-99-99",
+            "share_pct": 28.4
+          }
+        ],
+        "length_min": 8,
+        "length_max": 10,
+        "has_padding": false
+      },
+      {
+        "table": "CUSTMAST",
+        "column": "SEX",
+        "data_type": "VARCHAR",
+        "row_count": 2040,
+        "null_pct": 0.0,
+        "distinct_count": 8,
+        "top_values": [
+          {
+            "value": "F",
+            "count": 363
+          },
+          {
+            "value": "Female",
+            "count": 353
+          },
+          {
+            "value": "1",
+            "count": 339
+          },
+          {
+            "value": "2",
+            "count": 325
+          },
+          {
+            "value": "Male",
+            "count": 319
+          },
+          {
+            "value": "M",
+            "count": 303
+          },
+          {
+            "value": "O",
+            "count": 24
+          },
+          {
+            "value": "X",
+            "count": 14
+          }
+        ],
+        "sample_values": [
+          "F",
+          "F",
+          "M",
+          "Male",
+          "Female",
+          "M"
+        ],
+        "patterns": [
+          {
+            "pattern": "A",
+            "share_pct": 40.0
+          },
+          {
+            "pattern": "9",
+            "share_pct": 30.5
+          },
+          {
+            "pattern": "Aa+",
+            "share_pct": 29.5
+          }
+        ],
+        "length_min": 1,
+        "length_max": 6,
+        "has_padding": false
+      },
+      {
+        "table": "CUSTMAST",
+        "column": "NATL",
+        "data_type": "VARCHAR",
+        "row_count": 2040,
+        "null_pct": 0.0,
+        "distinct_count": 26,
+        "top_values": [
+          {
+            "value": "U.S.",
+            "count": 232
+          },
+          {
+            "value": "USA",
+            "count": 231
+          },
+          {
+            "value": "US",
+            "count": 212
+          },
+          {
+            "value": "United States",
+            "count": 210
+          },
+          {
+            "value": "united states",
+            "count": 202
+          },
+          {
+            "value": "pakistan",
+            "count": 61
+          },
+          {
+            "value": "PAK",
+            "count": 57
+          },
+          {
+            "value": "India",
+            "count": 56
+          }
+        ],
+        "sample_values": [
+          "Saudi Arabia",
+          "SA",
+          "EGY",
+          "GB",
+          "United States",
+          "GB"
+        ],
+        "patterns": [
+          {
+            "pattern": "AA",
+            "share_pct": 24.5
+          },
+          {
+            "pattern": "AAA",
+            "share_pct": 24.5
+          },
+          {
+            "pattern": "Aa+ Aa+",
+            "share_pct": 18.8
+          },
+          {
+            "pattern": "a+ a+",
+            "share_pct": 10.2
+          },
+          {
+            "pattern": "A.A.",
+            "share_pct": 8.8
+          }
+        ],
+        "length_min": 2,
+        "length_max": 20,
+        "has_padding": false
+      },
+      {
+        "table": "CUSTMAST",
+        "column": "RES_CTRY",
+        "data_type": "VARCHAR",
+        "row_count": 2040,
+        "null_pct": 0.0,
+        "distinct_count": 26,
+        "top_values": [
+          {
+            "value": "United States",
+            "count": 304
+          },
+          {
+            "value": "united states",
+            "count": 298
+          },
+          {
+            "value": "US",
+            "count": 295
+          },
+          {
+            "value": "USA",
+            "count": 293
+          },
+          {
+            "value": "U.S.",
+            "count": 267
+          },
+          {
+            "value": "PAK",
+            "count": 44
+          },
+          {
+            "value": "PK",
+            "count": 35
+          },
+          {
+            "value": "IN",
+            "count": 34
+          }
+        ],
+        "sample_values": [
+          "SA",
+          "SA",
+          "EG",
+          "U.S.",
+          "USA",
+          "GB"
+        ],
+        "patterns": [
+          {
+            "pattern": "AA",
+            "share_pct": 24.5
+          },
+          {
+            "pattern": "AAA",
+            "share_pct": 22.2
+          },
+          {
+            "pattern": "Aa+ Aa+",
+            "share_pct": 19.0
+          },
+          {
+            "pattern": "a+ a+",
+            "share_pct": 13.8
+          },
+          {
+            "pattern": "A.A.",
+            "share_pct": 12.8
+          }
+        ],
+        "length_min": 2,
+        "length_max": 20,
+        "has_padding": false
+      },
+      {
+        "table": "CUSTMAST",
+        "column": "EMAIL_ADDR",
+        "data_type": "VARCHAR",
+        "row_count": 2040,
+        "null_pct": 2.5,
+        "distinct_count": 1949,
+        "top_values": [
+          {
+            "value": "BOBBY.SCOTT830@OUTLOOK.COM",
+            "count": 2
+          },
+          {
+            "value": "KERRY.CHAVEZ972@HOTMAIL.COM",
+            "count": 2
+          },
+          {
+            "value": "NATALIE.MOORE114@ICLOUD.COM",
+            "count": 2
+          },
+          {
+            "value": "REBECCA.VALENCIA100@YAHOO.COM",
+            "count": 2
+          },
+          {
+            "value": "WENDY.PHILLIPS301@YAHOO.COM",
+            "count": 2
+          },
+          {
+            "value": "WILLIAM.GOULD491@ICLOUD.COM",
+            "count": 2
+          },
+          {
+            "value": "alexander.evans130@yahoo.com",
+            "count": 2
+          },
+          {
+            "value": "alexandra.le379@outlook.com",
+            "count": 2
+          }
+        ],
+        "sample_values": [
+          "breanna.moore70@yahoo.com",
+          "helen.jones172@yahoo.com",
+          "robert.hawkins165@outlook.com",
+          "nathaniel.hansen970@icloud.com",
+          "YOLANDA.GREEN185@ICLOUD.COM",
+          "glenn.gallegos861@yahoo.com"
+        ],
+        "patterns": [
+          {
+            "pattern": "a+.a+999@a+.a+",
+            "share_pct": 79.3
+          },
+          {
+            "pattern": "A+.A+999@A+.AAA",
+            "share_pct": 12.3
+          },
+          {
+            "pattern": "a+.a+99@a+.a+",
+            "share_pct": 5.6
+          },
+          {
+            "pattern": "A+.A+99@A+.AAA",
+            "share_pct": 1.5
+          },
+          {
+            "pattern": "a+.a+9@a+.a+",
+            "share_pct": 0.8
+          }
+        ],
+        "length_min": 19,
+        "length_max": 34,
+        "has_padding": false
+      },
+      {
+        "table": "CUSTMAST",
+        "column": "PH_NO",
+        "data_type": "VARCHAR",
+        "row_count": 2040,
+        "null_pct": 0.0,
+        "distinct_count": 2035,
+        "top_values": [
+          {
+            "value": "(232) 552-2675",
+            "count": 2
+          },
+          {
+            "value": "(331) 980-9446",
+            "count": 2
+          },
+          {
+            "value": "+1 265 498 0328",
+            "count": 2
+          },
+          {
+            "value": "4978590361",
+            "count": 2
+          },
+          {
+            "value": "7485760906",
+            "count": 2
+          },
+          {
+            "value": "(201) 396-2784",
+            "count": 1
+          },
+          {
+            "value": "(211) 729-3130",
+            "count": 1
+          },
+          {
+            "value": "(212) 473-3236",
+            "count": 1
+          }
+        ],
+        "sample_values": [
+          "(861) 408-8093",
+          "1-224-328-3844",
+          "+1 958 221 7073",
+          "+1 371 907 8851",
+          "+1 299 573 0895",
+          "378.641.8099"
+        ],
+        "patterns": [
+          {
+            "pattern": "9999999999",
+            "share_pct": 21.5
+          },
+          {
+            "pattern": "+9 999 999 9999",
+            "share_pct": 20.8
+          },
+          {
+            "pattern": "9-999-999-9999",
+            "share_pct": 20.5
+          },
+          {
+            "pattern": "999.999.9999",
+            "share_pct": 19.5
+          },
+          {
+            "pattern": "(999) 999-9999",
+            "share_pct": 17.8
+          }
+        ],
+        "length_min": 10,
+        "length_max": 15,
+        "has_padding": false
+      },
+      {
+        "table": "CUSTMAST",
+        "column": "KYC_FLG",
+        "data_type": "VARCHAR",
+        "row_count": 2040,
+        "null_pct": 0.0,
+        "distinct_count": 11,
+        "top_values": [
+          {
+            "value": "Y",
+            "count": 1408
+          },
+          {
+            "value": "  Y ",
+            "count": 180
+          },
+          {
+            "value": "P",
+            "count": 171
+          },
+          {
+            "value": "E",
+            "count": 138
+          },
+          {
+            "value": "y",
+            "count": 57
+          },
+          {
+            "value": "  P ",
+            "count": 27
+          },
+          {
+            "value": "  E ",
+            "count": 23
+          },
+          {
+            "value": "p",
+            "count": 14
+          }
+        ],
+        "sample_values": [
+          "E",
+          "  Y ",
+          "P",
+          "Y",
+          "Y",
+          "E"
+        ],
+        "patterns": [
+          {
+            "pattern": "A",
+            "share_pct": 82.5
+          },
+          {
+            "pattern": "  A ",
+            "share_pct": 12.2
+          },
+          {
+            "pattern": "a",
+            "share_pct": 4.2
+          },
+          {
+            "pattern": "  a ",
+            "share_pct": 1.0
+          }
+        ],
+        "length_min": 1,
+        "length_max": 4,
+        "has_padding": true
+      },
+      {
+        "table": "CUSTMAST",
+        "column": "OPN_DT",
+        "data_type": "INTEGER",
+        "row_count": 2040,
+        "null_pct": 0.0,
+        "distinct_count": 1788,
+        "top_values": [
+          {
+            "value": "20080108",
+            "count": 4
+          },
+          {
+            "value": "20250113",
+            "count": 4
+          },
+          {
+            "value": "20081219",
+            "count": 3
+          },
+          {
+            "value": "20090511",
+            "count": 3
+          },
+          {
+            "value": "20091231",
+            "count": 3
+          },
+          {
+            "value": "20100806",
+            "count": 3
+          },
+          {
+            "value": "20121010",
+            "count": 3
+          },
+          {
+            "value": "20130423",
+            "count": 3
+          }
+        ],
+        "sample_values": [
+          "20180707",
+          "20210907",
+          "20080325",
+          "20160309",
+          "20100830",
+          "20240224"
+        ],
+        "patterns": [
+          {
+            "pattern": "99999999",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 8,
+        "length_max": 8,
+        "has_padding": false,
+        "min": "20050104",
+        "max": "20251231"
+      },
+      {
+        "table": "CUSTMAST",
+        "column": "BR_CD",
+        "data_type": "INTEGER",
+        "row_count": 2040,
+        "null_pct": 0.0,
+        "distinct_count": 12,
+        "top_values": [
+          {
+            "value": "7",
+            "count": 188
+          },
+          {
+            "value": "3",
+            "count": 181
+          },
+          {
+            "value": "2",
+            "count": 179
+          },
+          {
+            "value": "9",
+            "count": 179
+          },
+          {
+            "value": "4",
+            "count": 177
+          },
+          {
+            "value": "6",
+            "count": 176
+          },
+          {
+            "value": "12",
+            "count": 170
+          },
+          {
+            "value": "1",
+            "count": 167
+          }
+        ],
+        "sample_values": [
+          "4",
+          "12",
+          "1",
+          "12",
+          "6",
+          "7"
+        ],
+        "patterns": [
+          {
+            "pattern": "9",
+            "share_pct": 77.0
+          },
+          {
+            "pattern": "99",
+            "share_pct": 23.0
+          }
+        ],
+        "length_min": 1,
+        "length_max": 2,
+        "has_padding": false,
+        "min": "1",
+        "max": "12"
+      },
+      {
+        "table": "CUSTMAST",
+        "column": "OLD_CUST_REF",
+        "data_type": "VARCHAR",
+        "row_count": 2040,
+        "null_pct": 59.7,
+        "distinct_count": 802,
+        "top_values": [
+          {
+            "value": "X11331",
+            "count": 2
+          },
+          {
+            "value": "X12673",
+            "count": 2
+          },
+          {
+            "value": "X16265",
+            "count": 2
+          },
+          {
+            "value": "X21793",
+            "count": 2
+          },
+          {
+            "value": "X22170",
+            "count": 2
+          },
+          {
+            "value": "X26867",
+            "count": 2
+          },
+          {
+            "value": "X33161",
+            "count": 2
+          },
+          {
+            "value": "X33898",
+            "count": 2
+          }
+        ],
+        "sample_values": [
+          "X20911",
+          "X87499",
+          "X88769",
+          "X17872",
+          "X33210",
+          "X53413"
+        ],
+        "patterns": [
+          {
+            "pattern": "A99999",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 6,
+        "length_max": 6,
+        "has_padding": false
+      },
+      {
+        "table": "CUSTMAST",
+        "column": "FILLER_01",
+        "data_type": "VARCHAR",
+        "row_count": 2040,
+        "null_pct": 0.0,
+        "distinct_count": 1,
+        "top_values": [
+          {
+            "value": "",
+            "count": 2040
+          }
+        ],
+        "sample_values": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "patterns": [
+          {
+            "pattern": "",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 0,
+        "length_max": 0,
+        "has_padding": false
+      },
+      {
+        "table": "CUSTMAST",
+        "column": "LST_MNT_USR",
+        "data_type": "VARCHAR",
+        "row_count": 2040,
+        "null_pct": 0.0,
+        "distinct_count": 40,
+        "top_values": [
+          {
+            "value": "OPS016",
+            "count": 66
+          },
+          {
+            "value": "OPS006",
+            "count": 63
+          },
+          {
+            "value": "OPS040",
+            "count": 63
+          },
+          {
+            "value": "OPS022",
+            "count": 62
+          },
+          {
+            "value": "OPS028",
+            "count": 60
+          },
+          {
+            "value": "OPS015",
+            "count": 58
+          },
+          {
+            "value": "OPS023",
+            "count": 57
+          },
+          {
+            "value": "OPS009",
+            "count": 56
+          }
+        ],
+        "sample_values": [
+          "OPS024",
+          "OPS007",
+          "OPS030",
+          "OPS039",
+          "OPS038",
+          "OPS031"
+        ],
+        "patterns": [
+          {
+            "pattern": "AAA999",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 6,
+        "length_max": 6,
+        "has_padding": false
+      },
+      {
+        "table": "CUSTMAST",
+        "column": "LST_MNT_DT",
+        "data_type": "INTEGER",
+        "row_count": 2040,
+        "null_pct": 0.0,
+        "distinct_count": 1619,
+        "top_values": [
+          {
+            "value": "20221202",
+            "count": 5
+          },
+          {
+            "value": "20260123",
+            "count": 5
+          },
+          {
+            "value": "20260929",
+            "count": 5
+          },
+          {
+            "value": "20241217",
+            "count": 4
+          },
+          {
+            "value": "20250406",
+            "count": 4
+          },
+          {
+            "value": "20250511",
+            "count": 4
+          },
+          {
+            "value": "20251027",
+            "count": 4
+          },
+          {
+            "value": "20260217",
+            "count": 4
+          }
+        ],
+        "sample_values": [
+          "20200714",
+          "20230226",
+          "20240905",
+          "20170905",
+          "20211120",
+          "20250929"
+        ],
+        "patterns": [
+          {
+            "pattern": "99999999",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 8,
+        "length_max": 8,
+        "has_padding": false,
+        "min": "20050312",
+        "max": "20261130"
+      }
+    ]
+  },
+  "LNMAST": {
+    "row_count": 601,
+    "columns": [
+      {
+        "table": "LNMAST",
+        "column": "LN_REF",
+        "data_type": "VARCHAR",
+        "row_count": 601,
+        "null_pct": 0.0,
+        "distinct_count": 601,
+        "top_values": [
+          {
+            "value": "LN2012000045    ",
+            "count": 1
+          },
+          {
+            "value": "LN2012000111    ",
+            "count": 1
+          },
+          {
+            "value": "LN2012000120    ",
+            "count": 1
+          },
+          {
+            "value": "LN2012000247    ",
+            "count": 1
+          },
+          {
+            "value": "LN2012000279    ",
+            "count": 1
+          },
+          {
+            "value": "LN2012000290    ",
+            "count": 1
+          },
+          {
+            "value": "LN2012000305    ",
+            "count": 1
+          },
+          {
+            "value": "LN2012000403    ",
+            "count": 1
+          }
+        ],
+        "sample_values": [
+          "LN2026000119    ",
+          "LN2020000392    ",
+          "LN2025000166    ",
+          "LN2023000356    ",
+          "LN2020000063    ",
+          "LN2022000222    "
+        ],
+        "patterns": [
+          {
+            "pattern": "AA9999999999    ",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 16,
+        "length_max": 16,
+        "has_padding": true
+      },
+      {
+        "table": "LNMAST",
+        "column": "CUST_NO",
+        "data_type": "BIGINT",
+        "row_count": 601,
+        "null_pct": 0.0,
+        "distinct_count": 601,
+        "top_values": [
+          {
+            "value": "100001",
+            "count": 1
+          },
+          {
+            "value": "100010",
+            "count": 1
+          },
+          {
+            "value": "100015",
+            "count": 1
+          },
+          {
+            "value": "100017",
+            "count": 1
+          },
+          {
+            "value": "100026",
+            "count": 1
+          },
+          {
+            "value": "100027",
+            "count": 1
+          },
+          {
+            "value": "100032",
+            "count": 1
+          },
+          {
+            "value": "100035",
+            "count": 1
+          }
+        ],
+        "sample_values": [
+          "100391",
+          "101336",
+          "100540",
+          "101190",
+          "100214",
+          "100733"
+        ],
+        "patterns": [
+          {
+            "pattern": "999999",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 6,
+        "length_max": 6,
+        "has_padding": false,
+        "min": "100001",
+        "max": "101991"
+      },
+      {
+        "table": "LNMAST",
+        "column": "LN_PROD",
+        "data_type": "VARCHAR",
+        "row_count": 601,
+        "null_pct": 0.0,
+        "distinct_count": 3,
+        "top_values": [
+          {
+            "value": "PL",
+            "count": 344
+          },
+          {
+            "value": "AL",
+            "count": 136
+          },
+          {
+            "value": "HL",
+            "count": 121
+          }
+        ],
+        "sample_values": [
+          "PL",
+          "HL",
+          "PL",
+          "HL",
+          "PL",
+          "HL"
+        ],
+        "patterns": [
+          {
+            "pattern": "AA",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 2,
+        "length_max": 2,
+        "has_padding": false
+      },
+      {
+        "table": "LNMAST",
+        "column": "ORIG_AMT",
+        "data_type": "DECIMAL(18,2)",
+        "row_count": 601,
+        "null_pct": 0.0,
+        "distinct_count": 601,
+        "top_values": [
+          {
+            "value": "101347.40",
+            "count": 1
+          },
+          {
+            "value": "101397.09",
+            "count": 1
+          },
+          {
+            "value": "10285.34",
+            "count": 1
+          },
+          {
+            "value": "10399.01",
+            "count": 1
+          },
+          {
+            "value": "10530.01",
+            "count": 1
+          },
+          {
+            "value": "10536.95",
+            "count": 1
+          },
+          {
+            "value": "10744.50",
+            "count": 1
+          },
+          {
+            "value": "10851.80",
+            "count": 1
+          }
+        ],
+        "sample_values": [
+          "37545.90",
+          "299712.98",
+          "36136.78",
+          "682661.80",
+          "45631.83",
+          "366284.77"
+        ],
+        "patterns": [
+          {
+            "pattern": "99999.99",
+            "share_pct": 70.0
+          },
+          {
+            "pattern": "999999.99",
+            "share_pct": 20.8
+          },
+          {
+            "pattern": "9999.99",
+            "share_pct": 9.2
+          }
+        ],
+        "length_min": 7,
+        "length_max": 9,
+        "has_padding": false,
+        "min": "2051.13",
+        "max": "899316.54"
+      },
+      {
+        "table": "LNMAST",
+        "column": "OS_AMT",
+        "data_type": "DECIMAL(18,2)",
+        "row_count": 601,
+        "null_pct": 0.0,
+        "distinct_count": 309,
+        "top_values": [
+          {
+            "value": "0.00",
+            "count": 293
+          },
+          {
+            "value": "1006.02",
+            "count": 1
+          },
+          {
+            "value": "1017.74",
+            "count": 1
+          },
+          {
+            "value": "103041.82",
+            "count": 1
+          },
+          {
+            "value": "10353.77",
+            "count": 1
+          },
+          {
+            "value": "104648.44",
+            "count": 1
+          },
+          {
+            "value": "1051.20",
+            "count": 1
+          },
+          {
+            "value": "10519.07",
+            "count": 1
+          }
+        ],
+        "sample_values": [
+          "27885.57",
+          "201433.10",
+          "24026.60",
+          "563232.37",
+          "0.00",
+          "279893.70"
+        ],
+        "patterns": [
+          {
+            "pattern": "9.99",
+            "share_pct": 48.0
+          },
+          {
+            "pattern": "99999.99",
+            "share_pct": 19.2
+          },
+          {
+            "pattern": "999999.99",
+            "share_pct": 17.8
+          },
+          {
+            "pattern": "9999.99",
+            "share_pct": 13.0
+          },
+          {
+            "pattern": "999.99",
+            "share_pct": 2.0
+          }
+        ],
+        "length_min": 4,
+        "length_max": 9,
+        "has_padding": false,
+        "min": "0.00",
+        "max": "767573.81"
+      },
+      {
+        "table": "LNMAST",
+        "column": "INT_RT",
+        "data_type": "DECIMAL(9,6)",
+        "row_count": 601,
+        "null_pct": 0.0,
+        "distinct_count": 473,
+        "top_values": [
+          {
+            "value": "0.058100",
+            "count": 4
+          },
+          {
+            "value": "0.060900",
+            "count": 4
+          },
+          {
+            "value": "0.074900",
+            "count": 4
+          },
+          {
+            "value": "0.103000",
+            "count": 4
+          },
+          {
+            "value": "0.177300",
+            "count": 4
+          },
+          {
+            "value": "0.051600",
+            "count": 3
+          },
+          {
+            "value": "0.062100",
+            "count": 3
+          },
+          {
+            "value": "0.066400",
+            "count": 3
+          }
+        ],
+        "sample_values": [
+          "0.118100",
+          "0.050100",
+          "0.135100",
+          "0.039100",
+          "0.168000",
+          "0.062500"
+        ],
+        "patterns": [
+          {
+            "pattern": "9.999999",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 8,
+        "length_max": 8,
+        "has_padding": false,
+        "min": "0.035500",
+        "max": "0.180000"
+      },
+      {
+        "table": "LNMAST",
+        "column": "CCY_CD",
+        "data_type": "VARCHAR",
+        "row_count": 601,
+        "null_pct": 0.0,
+        "distinct_count": 12,
+        "top_values": [
+          {
+            "value": "USD",
+            "count": 463
+          },
+          {
+            "value": "usd",
+            "count": 50
+          },
+          {
+            "value": "840",
+            "count": 27
+          },
+          {
+            "value": "GBP",
+            "count": 17
+          },
+          {
+            "value": "AED",
+            "count": 15
+          },
+          {
+            "value": "EUR",
+            "count": 9
+          },
+          {
+            "value": "SAR",
+            "count": 8
+          },
+          {
+            "value": "PKR",
+            "count": 6
+          }
+        ],
+        "sample_values": [
+          "USD",
+          "USD",
+          "USD",
+          "USD",
+          "USD",
+          "USD"
+        ],
+        "patterns": [
+          {
+            "pattern": "AAA",
+            "share_pct": 86.0
+          },
+          {
+            "pattern": "a+",
+            "share_pct": 8.8
+          },
+          {
+            "pattern": "999",
+            "share_pct": 5.2
+          }
+        ],
+        "length_min": 3,
+        "length_max": 3,
+        "has_padding": false
+      },
+      {
+        "table": "LNMAST",
+        "column": "DISB_DT",
+        "data_type": "VARCHAR",
+        "row_count": 601,
+        "null_pct": 0.0,
+        "distinct_count": 559,
+        "top_values": [
+          {
+            "value": "2025-01-23",
+            "count": 3
+          },
+          {
+            "value": "2026-07-15",
+            "count": 3
+          },
+          {
+            "value": "2012-01-19",
+            "count": 2
+          },
+          {
+            "value": "2015-06-23",
+            "count": 2
+          },
+          {
+            "value": "2015-11-18",
+            "count": 2
+          },
+          {
+            "value": "2016-09-04",
+            "count": 2
+          },
+          {
+            "value": "2018-08-28",
+            "count": 2
+          },
+          {
+            "value": "2020-05-18",
+            "count": 2
+          }
+        ],
+        "sample_values": [
+          "2026-01-16",
+          "2020-07-03",
+          "2025-06-28",
+          "2023-06-25",
+          "2020-05-18",
+          "2022-03-30"
+        ],
+        "patterns": [
+          {
+            "pattern": "9999-99-99",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 10,
+        "length_max": 10,
+        "has_padding": false
+      },
+      {
+        "table": "LNMAST",
+        "column": "TENOR_MTHS",
+        "data_type": "INTEGER",
+        "row_count": 601,
+        "null_pct": 0.0,
+        "distinct_count": 11,
+        "top_values": [
+          {
+            "value": "60",
+            "count": 105
+          },
+          {
+            "value": "48",
+            "count": 98
+          },
+          {
+            "value": "36",
+            "count": 88
+          },
+          {
+            "value": "12",
+            "count": 70
+          },
+          {
+            "value": "24",
+            "count": 65
+          },
+          {
+            "value": "180",
+            "count": 35
+          },
+          {
+            "value": "72",
+            "count": 35
+          },
+          {
+            "value": "240",
+            "count": 33
+          }
+        ],
+        "sample_values": [
+          "48",
+          "240",
+          "60",
+          "240",
+          "12",
+          "360"
+        ],
+        "patterns": [
+          {
+            "pattern": "99",
+            "share_pct": 79.2
+          },
+          {
+            "pattern": "999",
+            "share_pct": 20.8
+          }
+        ],
+        "length_min": 2,
+        "length_max": 3,
+        "has_padding": false,
+        "min": "12",
+        "max": "360"
+      },
+      {
+        "table": "LNMAST",
+        "column": "DPD",
+        "data_type": "INTEGER",
+        "row_count": 601,
+        "null_pct": 0.0,
+        "distinct_count": 56,
+        "top_values": [
+          {
+            "value": "0",
+            "count": 540
+          },
+          {
+            "value": "112",
+            "count": 2
+          },
+          {
+            "value": "135",
+            "count": 2
+          },
+          {
+            "value": "159",
+            "count": 2
+          },
+          {
+            "value": "29",
+            "count": 2
+          },
+          {
+            "value": "469",
+            "count": 2
+          },
+          {
+            "value": "79",
+            "count": 2
+          },
+          {
+            "value": "103",
+            "count": 1
+          }
+        ],
+        "sample_values": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "patterns": [
+          {
+            "pattern": "9",
+            "share_pct": 90.0
+          },
+          {
+            "pattern": "999",
+            "share_pct": 8.8
+          },
+          {
+            "pattern": "99",
+            "share_pct": 1.2
+          }
+        ],
+        "length_min": 1,
+        "length_max": 3,
+        "has_padding": false,
+        "min": "0",
+        "max": "699"
+      },
+      {
+        "table": "LNMAST",
+        "column": "WO_FLG",
+        "data_type": "VARCHAR",
+        "row_count": 601,
+        "null_pct": 0.0,
+        "distinct_count": 2,
+        "top_values": [
+          {
+            "value": "N",
+            "count": 566
+          },
+          {
+            "value": "Y",
+            "count": 35
+          }
+        ],
+        "sample_values": [
+          "N",
+          "N",
+          "N",
+          "N",
+          "N",
+          "N"
+        ],
+        "patterns": [
+          {
+            "pattern": "A",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 1,
+        "length_max": 1,
+        "has_padding": false
+      }
+    ]
+  },
+  "TXNHIST": {
+    "row_count": 22401,
+    "columns": [
+      {
+        "table": "TXNHIST",
+        "column": "TXN_SEQ",
+        "data_type": "BIGINT",
+        "row_count": 22401,
+        "null_pct": 0.0,
+        "distinct_count": 22401,
+        "top_values": [
+          {
+            "value": "50000001",
+            "count": 1
+          },
+          {
+            "value": "50000002",
+            "count": 1
+          },
+          {
+            "value": "50000003",
+            "count": 1
+          },
+          {
+            "value": "50000004",
+            "count": 1
+          },
+          {
+            "value": "50000005",
+            "count": 1
+          },
+          {
+            "value": "50000006",
+            "count": 1
+          },
+          {
+            "value": "50000007",
+            "count": 1
+          },
+          {
+            "value": "50000008",
+            "count": 1
+          }
+        ],
+        "sample_values": [
+          "50013474",
+          "50005873",
+          "50001234",
+          "50005734",
+          "50015092",
+          "50014384"
+        ],
+        "patterns": [
+          {
+            "pattern": "99999999",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 8,
+        "length_max": 8,
+        "has_padding": false,
+        "min": "50000001",
+        "max": "50022401"
+      },
+      {
+        "table": "TXNHIST",
+        "column": "ACCT_NO",
+        "data_type": "BIGINT",
+        "row_count": 22401,
+        "null_pct": 0.0,
+        "distinct_count": 2772,
+        "top_values": [
+          {
+            "value": "1000000116",
+            "count": 15
+          },
+          {
+            "value": "1000000307",
+            "count": 15
+          },
+          {
+            "value": "1000000567",
+            "count": 15
+          },
+          {
+            "value": "1000000687",
+            "count": 15
+          },
+          {
+            "value": "1000000798",
+            "count": 15
+          },
+          {
+            "value": "1000002510",
+            "count": 15
+          },
+          {
+            "value": "1000003262",
+            "count": 15
+          },
+          {
+            "value": "1000003627",
+            "count": 15
+          }
+        ],
+        "sample_values": [
+          "1000046829",
+          "1000020698",
+          "1000004168",
+          "1000020136",
+          "1000052664",
+          "1000050285"
+        ],
+        "patterns": [
+          {
+            "pattern": "9999999999",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 10,
+        "length_max": 10,
+        "has_padding": false,
+        "min": "1000000032",
+        "max": "1000078112"
+      },
+      {
+        "table": "TXNHIST",
+        "column": "POST_DT",
+        "data_type": "INTEGER",
+        "row_count": 22401,
+        "null_pct": 0.0,
+        "distinct_count": 334,
+        "top_values": [
+          {
+            "value": "20260830",
+            "count": 96
+          },
+          {
+            "value": "20260127",
+            "count": 91
+          },
+          {
+            "value": "20260908",
+            "count": 91
+          },
+          {
+            "value": "20260814",
+            "count": 89
+          },
+          {
+            "value": "20260628",
+            "count": 86
+          },
+          {
+            "value": "20260803",
+            "count": 86
+          },
+          {
+            "value": "20261020",
+            "count": 86
+          },
+          {
+            "value": "20261030",
+            "count": 85
+          }
+        ],
+        "sample_values": [
+          "20260801",
+          "20260624",
+          "20260824",
+          "20261013",
+          "20260920",
+          "20260401"
+        ],
+        "patterns": [
+          {
+            "pattern": "99999999",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 8,
+        "length_max": 8,
+        "has_padding": false,
+        "min": "20260101",
+        "max": "20261130"
+      },
+      {
+        "table": "TXNHIST",
+        "column": "VAL_DT",
+        "data_type": "INTEGER",
+        "row_count": 22401,
+        "null_pct": 5.1,
+        "distinct_count": 336,
+        "top_values": [
+          {
+            "value": "20260830",
+            "count": 93
+          },
+          {
+            "value": "20260908",
+            "count": 85
+          },
+          {
+            "value": "20260127",
+            "count": 84
+          },
+          {
+            "value": "20260628",
+            "count": 84
+          },
+          {
+            "value": "20261118",
+            "count": 84
+          },
+          {
+            "value": "20260803",
+            "count": 83
+          },
+          {
+            "value": "20260822",
+            "count": 82
+          },
+          {
+            "value": "20261112",
+            "count": 82
+          }
+        ],
+        "sample_values": [
+          "20260801",
+          "20260624",
+          "20260824",
+          "20261013",
+          "20260920",
+          "20260401"
+        ],
+        "patterns": [
+          {
+            "pattern": "99999999",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 8,
+        "length_max": 8,
+        "has_padding": false,
+        "min": "20260101",
+        "max": "20261202"
+      },
+      {
+        "table": "TXNHIST",
+        "column": "TXN_AMT",
+        "data_type": "DECIMAL(18,2)",
+        "row_count": 22401,
+        "null_pct": 0.0,
+        "distinct_count": 17418,
+        "top_values": [
+          {
+            "value": "-5.00",
+            "count": 299
+          },
+          {
+            "value": "-25.00",
+            "count": 295
+          },
+          {
+            "value": "-10.00",
+            "count": 268
+          },
+          {
+            "value": "-200.00",
+            "count": 266
+          },
+          {
+            "value": "20.00",
+            "count": 263
+          },
+          {
+            "value": "-60.00",
+            "count": 260
+          },
+          {
+            "value": "-15.00",
+            "count": 258
+          },
+          {
+            "value": "-1000.00",
+            "count": 252
+          }
+        ],
+        "sample_values": [
+          "-55.84",
+          "-12790.93",
+          "-199.14",
+          "11193.27",
+          "-128.13",
+          "20.00"
+        ],
+        "patterns": [
+          {
+            "pattern": "-999.99",
+            "share_pct": 39.8
+          },
+          {
+            "pattern": "-9999.99",
+            "share_pct": 12.2
+          },
+          {
+            "pattern": "-99.99",
+            "share_pct": 12.0
+          },
+          {
+            "pattern": "9999.99",
+            "share_pct": 9.8
+          },
+          {
+            "pattern": "99999.99",
+            "share_pct": 6.8
+          }
+        ],
+        "length_min": 4,
+        "length_max": 9,
+        "has_padding": false,
+        "min": "-14997.59",
+        "max": "14998.05"
+      },
+      {
+        "table": "TXNHIST",
+        "column": "TXN_CD",
+        "data_type": "VARCHAR",
+        "row_count": 22401,
+        "null_pct": 0.0,
+        "distinct_count": 5,
+        "top_values": [
+          {
+            "value": "300",
+            "count": 8925
+          },
+          {
+            "value": "100",
+            "count": 7802
+          },
+          {
+            "value": "200",
+            "count": 3420
+          },
+          {
+            "value": "500",
+            "count": 1134
+          },
+          {
+            "value": "400",
+            "count": 1120
+          }
+        ],
+        "sample_values": [
+          "300",
+          "100",
+          "300",
+          "100",
+          "300",
+          "200"
+        ],
+        "patterns": [
+          {
+            "pattern": "999",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 3,
+        "length_max": 3,
+        "has_padding": false
+      },
+      {
+        "table": "TXNHIST",
+        "column": "CCY",
+        "data_type": "VARCHAR",
+        "row_count": 22401,
+        "null_pct": 0.0,
+        "distinct_count": 6,
+        "top_values": [
+          {
+            "value": "USD",
+            "count": 12191
+          },
+          {
+            "value": "GBP",
+            "count": 2805
+          },
+          {
+            "value": "AED",
+            "count": 2428
+          },
+          {
+            "value": "PKR",
+            "count": 1853
+          },
+          {
+            "value": "SAR",
+            "count": 1778
+          },
+          {
+            "value": "EUR",
+            "count": 1346
+          }
+        ],
+        "sample_values": [
+          "GBP",
+          "PKR",
+          "USD",
+          "SAR",
+          "PKR",
+          "USD"
+        ],
+        "patterns": [
+          {
+            "pattern": "AAA",
+            "share_pct": 100.0
+          }
+        ],
+        "length_min": 3,
+        "length_max": 3,
+        "has_padding": false
+      },
+      {
+        "table": "TXNHIST",
+        "column": "NARR1",
+        "data_type": "VARCHAR",
+        "row_count": 22401,
+        "null_pct": 0.0,
+        "distinct_count": 12424,
+        "top_values": [
+          {
+            "value": "Cash deposit at bran",
+            "count": 1699
+          },
+          {
+            "value": "Interest credit for ",
+            "count": 1134
+          },
+          {
+            "value": "Monthly account main",
+            "count": 1120
+          },
+          {
+            "value": "ATM withdrawal North",
+            "count": 133
+          },
+          {
+            "value": "ATM withdrawal West ",
+            "count": 129
+          },
+          {
+            "value": "ATM withdrawal East ",
+            "count": 128
+          },
+          {
+            "value": "ATM withdrawal Lake ",
+            "count": 119
+          },
+          {
+            "value": "ATM withdrawal South",
+            "count": 119
+          }
+        ],
+        "sample_values": [
+          "POS Murray, Valentin",
+          "Transfer to Lisa Cla",
+          "POS Rhodes-Randolph ",
+          "Transfer from Janet ",
+          "POS Garza and Sons J",
+          "Cash deposit at bran"
+        ],
+        "patterns": [
+          {
+            "pattern": "Aa+ a+ Aa+",
+            "share_pct": 13.5
+          },
+          {
+            "pattern": "Aa+ a+ Aa+ ",
+            "share_pct": 8.2
+          },
+          {
+            "pattern": "Aa+ a+ a+",
+            "share_pct": 7.0
+          },
+          {
+            "pattern": "Aa+ a+ a+ a+",
+            "share_pct": 6.5
+          },
+          {
+            "pattern": "Aa+ a+ Aa+ A",
+            "share_pct": 5.2
+          }
+        ],
+        "length_min": 20,
+        "length_max": 20,
+        "has_padding": true
+      },
+      {
+        "table": "TXNHIST",
+        "column": "NARR2",
+        "data_type": "VARCHAR",
+        "row_count": 22401,
+        "null_pct": 0.0,
+        "distinct_count": 16418,
+        "top_values": [
+          {
+            "value": "ch counter",
+            "count": 1699
+          },
+          {
+            "value": "period",
+            "count": 1134
+          },
+          {
+            "value": "tenance fee",
+            "count": 1120
+          },
+          {
+            "value": "mouth",
+            "count": 58
+          },
+          {
+            "value": "land",
+            "count": 35
+          },
+          {
+            "value": "burgh",
+            "count": 33
+          },
+          {
+            "value": "ort",
+            "count": 30
+          },
+          {
+            "value": "chester",
+            "count": 29
+          }
+        ],
+        "sample_values": [
+          "e and Hughes Lake Lucasport",
+          "rk ref 86908",
+          "South Tyler",
+          "George ref 52856",
+          "ohnsonberg",
+          "ch counter"
+        ],
+        "patterns": [
+          {
+            "pattern": "a+",
+            "share_pct": 21.0
+          },
+          {
+            "pattern": "a+ a+",
+            "share_pct": 13.5
+          },
+          {
+            "pattern": "a+ a+ 99999",
+            "share_pct": 10.8
+          },
+          {
+            "pattern": "Aa+ a+ 99999",
+            "share_pct": 8.2
+          },
+          {
+            "pattern": "a Aa+ a+ 99999",
+            "share_pct": 6.8
+          }
+        ],
+        "length_min": 2,
+        "length_max": 36,
+        "has_padding": true
+      }
+    ]
+  }
+}

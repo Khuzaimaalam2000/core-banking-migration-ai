@@ -1,0 +1,716 @@
+{
+  "model": "claude-sonnet-5-5",
+  "evidence_queries": true,
+  "generated_at": "2026-12-14T20:42:41+00:00",
+  "review_threshold": 0.8,
+  "usage_last_run": {
+    "input_tokens": 183095,
+    "output_tokens": 17856
+  },
+  "tables": [
+    {
+      "target_table": "customer",
+      "source_table": "CUSTMAST",
+      "mappings": [
+        {
+          "target_column": "customer_id",
+          "source_columns": [
+            "CUSTMAST.CUST_NO"
+          ],
+          "transform_type": "format",
+          "rule": "'CU' || CUST_NO as 6-digit zero-padded string (e.g. 'CU100123'). Exclude duplicate customer rows with CUST_NO >= 900000 (see data quality notes) so one row per unique customer remains.",
+          "confidence": 0.85,
+          "reasoning": "CUST_NO is a unique 6-digit BIGINT (2040 distinct of 2040). ACCTMAST/LNMAST reference the same CUST_NO, so the 'CU'+number format must be used in FKs too. Customers 900000+ have no accounts and duplicate emails of 1000xx customers.",
+          "risks": [
+            "Rows 900000+ appear to be duplicates of earlier customers; dedupe decision needs business confirmation"
+          ],
+          "needs_review": false
+        },
+        {
+          "target_column": "first_name",
+          "source_columns": [
+            "CUSTMAST.CUST_NM1"
+          ],
+          "transform_type": "split_name",
+          "rule": "Trim whitespace. If value contains a comma, format is 'LAST, FIRST': first_name = part after the comma (trimmed). Otherwise format is 'First Last': first_name = first token. Convert to Title Case (lower then capitalise each word; handle hyphens/apostrophes).",
+          "confidence": 0.85,
+          "reasoning": "Profile patterns show ~61% 'A+, A+' (uppercase, last-first, sometimes padded) and ~36% 'Aa+ Aa+' (first-last, sometimes padded); no names without a space were verified.",
+          "risks": [
+            "Multi-word or hyphenated names; Title Case on names like McDonald is imperfect",
+            "Name-without-space and suffix cases not verified"
+          ],
+          "needs_review": false
+        },
+        {
+          "target_column": "last_name",
+          "source_columns": [
+            "CUSTMAST.CUST_NM1"
+          ],
+          "transform_type": "split_name",
+          "rule": "Trim whitespace. If value contains a comma, last_name = part before the comma; otherwise last_name = everything after the first space-separated token. Convert to Title Case.",
+          "confidence": 0.85,
+          "reasoning": "Same name formats as first_name: uppercase 'LAST, FIRST' vs mixed case 'First Last', some with leading/trailing padding.",
+          "risks": [
+            "Multi-word surnames in 'First Last' format are ambiguous"
+          ],
+          "needs_review": false
+        },
+        {
+          "target_column": "date_of_birth",
+          "source_columns": [
+            "CUSTMAST.DOB"
+          ],
+          "transform_type": "parse_date",
+          "rule": "NULL stays NULL. Trim. If pattern 9999-99-99 parse as YYYY-MM-DD; if 99999999 parse as YYYYMMDD; if 99/99/9999 parse as DD/MM/YYYY. Output ISO DATE.",
+          "confidence": 0.88,
+          "reasoning": "Query on slash dates: first part >12 in 427 of 694 rows, second part never >12, so DD/MM/YYYY.",
+          "risks": [
+            "Slash dates with both parts <=12 rely on the DD/MM inference from the rest of the column",
+            "0.8% null DOB"
+          ],
+          "needs_review": false
+        },
+        {
+          "target_column": "gender",
+          "source_columns": [
+            "CUSTMAST.SEX"
+          ],
+          "transform_type": "code_lookup",
+          "rule": "Trim/uppercase. 'M','MALE','1' -> 'M'; 'F','FEMALE','2' -> 'F'; 'O','X' -> 'O'. Any other value -> 'O' (none seen).",
+          "confidence": 0.7,
+          "reasoning": "Values seen: F, Female, 1, 2, Male, M, X, O. 1=M / 2=F is the common convention but I could not verify it against names (query budget ran out).",
+          "risks": [
+            "Numeric 1/2 mapping unverified (~33% of rows)",
+            "'X' mapped to 'O' by assumption"
+          ],
+          "needs_review": true
+        },
+        {
+          "target_column": "nationality",
+          "source_columns": [
+            "CUSTMAST.NATL"
+          ],
+          "transform_type": "code_lookup",
+          "rule": "Trim, case-insensitive lookup: US/USA/U.S./United States -> 'US'; PK/PAK/Pakistan -> 'PK'; IN/IND/India -> 'IN'; SA/KSA/Saudi Arabia -> 'SA'; GB/UK/Great Britain/United Kingdom -> 'GB'; EG/EGY/Egypt -> 'EG'; AE/UAE/U.A.E/United Arab Emirates -> 'AE'.",
+          "confidence": 0.88,
+          "reasoning": "Query listed all 26 distinct spellings; they collapse into exactly 7 countries.",
+          "risks": [
+            "'SA' treated as Saudi Arabia ISO code, not South Africa"
+          ],
+          "needs_review": false
+        },
+        {
+          "target_column": "residence_country",
+          "source_columns": [
+            "CUSTMAST.RES_CTRY"
+          ],
+          "transform_type": "code_lookup",
+          "rule": "Trim, case-insensitive lookup with same table as nationality: US/USA/U.S./United States -> 'US'; PK/PAK/Pakistan -> 'PK'; IN/IND/India -> 'IN'; SA/KSA/Saudi Arabia -> 'SA'; GB/UK/Great Britain/United Kingdom -> 'GB'; EG/EGY/Egypt -> 'EG'; AE/UAE/U.A.E/United Arab Emirates -> 'AE'.",
+          "confidence": 0.88,
+          "reasoning": "Query listed all 26 distinct spellings in RES_CTRY; same 7 countries as NATL.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "email",
+          "source_columns": [
+            "CUSTMAST.EMAIL_ADDR"
+          ],
+          "transform_type": "normalize",
+          "rule": "NULL stays NULL; otherwise trim and lowercase.",
+          "confidence": 0.93,
+          "reasoning": "~14% of emails are uppercase; 2.5% null; target is lowercase and nullable.",
+          "risks": [
+            "Duplicate emails exist across 40 customer pairs (the 900000+ duplicates)"
+          ],
+          "needs_review": false
+        },
+        {
+          "target_column": "phone",
+          "source_columns": [
+            "CUSTMAST.PH_NO"
+          ],
+          "transform_type": "format",
+          "rule": "Strip all non-digits. If 11 digits starting with 1, drop leading 1; result is 10 digits. Output '+1' || 10 digits (E.164).",
+          "confidence": 0.85,
+          "reasoning": "Query showed all numbers are either 10 digits or 11 digits starting with '1' after stripping punctuation, in formats like (xxx) xxx-xxxx, 1-xxx-xxx-xxxx, +1 xxx xxx xxxx, xxx.xxx.xxxx, plain 10 digits.",
+          "risks": [
+            "Assumes all numbers are US/NANP even for non-US customers"
+          ],
+          "needs_review": false
+        },
+        {
+          "target_column": "kyc_status",
+          "source_columns": [
+            "CUSTMAST.KYC_FLG"
+          ],
+          "transform_type": "code_lookup",
+          "rule": "Trim and uppercase: 'Y' -> 'VERIFIED'; 'P' -> 'PENDING'; 'E' -> 'EXPIRED'.",
+          "confidence": 0.82,
+          "reasoning": "Distinct values are Y/P/E in mixed case with padding; letters match target statuses, but meanings are inferred from initials.",
+          "risks": [
+            "Code meanings inferred, not documented"
+          ],
+          "needs_review": false
+        },
+        {
+          "target_column": "onboarding_date",
+          "source_columns": [
+            "CUSTMAST.OPN_DT"
+          ],
+          "transform_type": "parse_date",
+          "rule": "Cast integer to text and parse as YYYYMMDD into DATE.",
+          "confidence": 0.9,
+          "reasoning": "INTEGER pattern 99999999 100%, range 20050104-20251231, no nulls.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "branch_code",
+          "source_columns": [
+            "CUSTMAST.BR_CD"
+          ],
+          "transform_type": "format",
+          "rule": "'BR' || zero-padded 3-digit BR_CD (e.g. 4 -> 'BR004', 12 -> 'BR012').",
+          "confidence": 0.9,
+          "reasoning": "BR_CD integer 1-12, 12 distinct values, no nulls.",
+          "risks": [],
+          "needs_review": false
+        }
+      ],
+      "unused_source_columns": [
+        "CUSTMAST.OLD_CUST_REF",
+        "CUSTMAST.FILLER_01",
+        "CUSTMAST.LST_MNT_USR",
+        "CUSTMAST.LST_MNT_DT"
+      ],
+      "data_quality_notes": [
+        "CUST_NO 900000-900039 (40 rows) appear to be duplicate customer records: same email (case-insensitive) as a 1000xx customer, names in varying format, no accounts. Dedupe to keep the original (lower) CUST_NO; confirm with business.",
+        "ACCTMAST has 2030 distinct CUST_NO and LNMAST has 601; one query found accounts referencing customers (max 800029 in ACCTMAST), so orphan/non-matching keys must be checked. The orphan check query did not run, so this is unverified.",
+        "Names come in two formats ('LAST, FIRST' uppercase and 'First Last') with padding; some padded.",
+        "Phone numbers appear in 5 formats; two phone values are shared by two customers (duplicate pairs).",
+        "SEX codes 1/2 unverified; X and O both map to O.",
+        "OLD_CUST_REF is 60% null and not needed in target."
+      ],
+      "evidence": [
+        {
+          "purpose": "Distribution of CUST_NO leading ranges and orphan check",
+          "sql": "select cust_no/100000 as grp, count(*), min(cust_no), max(cust_no), sum(case when cust_no in (select cust_no from acctmast) then 1 else 0 end) in_acct, sum(case when old_cust_ref is not null then 1 else 0 end) oldref from custmast group by 1 order by 1",
+          "result": "grp | count_star() | min(cust_no) | max(cust_no) | in_acct | oldref\n1.0 | 1 | 100000 | 100000 | 1 | 0\n1.00001 | 1 | 100001 | 100001 | 1 | 1\n1.00002 | 1 | 100002 | 100002 | 1 | 0\n1.00003 | 1 | 100003 | 100003 | 1 | 0\n1.00004 | 1 | 100004 | 100004 | 1 | 0\n1.00005 | 1 | 100005 | 100005 | 1 | 0\n1.00006 | 1 | 100006 | 100006 | 1 | 1\n1.00007 | 1 | 100007 | 100007 | 1 | 0\n1.00008 | 1 | 100008 | 100008 | 1 | 0\n1.00009 | 1 | 100009 | 100009 | 1 | 0\n1.0001 | 1 | 100010 | 100010 | 1 | 0\n1.00011 | 1 | 100011 | 100011 | 1 | 0\n1.00012 | 1 | 100012 | 100012 | 1 | 1\n1.00013 | 1 | 100013 | 100013 | 1 | 1\n1.00014 | 1 | 100014 | 100014 | 1 | 0\n1.00015 | 1 | 100015 | 100015 | 1 | 1\n1.00016 | 1 | 100016 | 100016 | 1 | 0\n1.00017 | 1 | 100017 | 100017 | 1 | 1\n1.00018 | 1 | 100018 | 100018 | 1 | 0\n1.00019 | 1 | 100019 | 100019 | 1 | 0\n1.0002 | 1 | 100020 | 100020 | 1 | 0\n1.00021 | 1 | 100021 | 100021 | 1 | 0\n1.00022 | 1 | 100022 | 100022 | 1 | 0\n1.00023 | 1 | 100023 | 100023 | 1 | 1\n1.00024 | 1 | 100024 | 100024 | 1 | 0\n1.00025 | 1 | 100025 | 100025 | 1 | 1\n1.00026 | 1 | 100026 | 100026 | 1 | 1\n1.00027 | 1 | 100027 | 100027 | 1 | 0\n1.00028 | 1 | 100028 | 100028 | 1 | 0\n1.00029 | 1 | 100029 | 100029 | 1 | 1\n(30 rows, truncated at 30)"
+        },
+        {
+          "purpose": "NATL distinct values",
+          "sql": "select natl, count(*) from custmast group by 1 order by 2 desc",
+          "result": "NATL | count_star()\nU.S. | 232\nUSA | 231\nUS | 212\nUnited States | 210\nunited states | 202\npakistan | 61\nPAK | 57\nIndia | 56\nKSA | 54\nPakistan | 54\nPK | 51\nGreat Britain | 50\nIN | 50\nIND | 48\nGB | 47\nUnited Kingdom | 44\nEgypt | 43\nUnited Arab Emirates | 42\nSaudi Arabia | 41\nSA | 39\nEG | 39\nUAE | 38\nEGY | 38\nAE | 37\nUK | 33\nU.A.E | 31\n(26 rows)"
+        },
+        {
+          "purpose": "RES_CTRY distinct values",
+          "sql": "select res_ctry, count(*) from custmast group by 1 order by 2 desc",
+          "result": "RES_CTRY | count_star()\nUnited States | 304\nunited states | 298\nUS | 295\nUSA | 293\nU.S. | 267\nPAK | 44\nPK | 35\nIN | 34\nIndia | 32\nEGY | 30\nKSA | 29\nUK | 29\nPakistan | 28\nEG | 28\nGB | 28\nSA | 28\nUAE | 26\nU.A.E | 26\npakistan | 26\nIND | 25\nUnited Kingdom | 25\nSaudi Arabia | 24\nGreat Britain | 23\nAE | 22\nEgypt | 21\nUnited Arab Emirates | 20\n(26 rows)"
+        },
+        {
+          "purpose": "SEX and KYC values",
+          "sql": "select 'sex' k, sex v, count(*) from custmast group by 1,2 union all select 'kyc', '['||kyc_flg||']', count(*) from custmast group by 1,2",
+          "result": "k | v | count_star()\nsex | X | 14\nsex | O | 24\nsex | M | 303\nsex | Male | 319\nsex | 2 | 325\nsex | 1 | 339\nsex | Female | 353\nsex | F | 363\nkyc | [  Y ] | 180\nkyc | [P] | 171\nkyc | [  E ] | 23\nkyc | [y] | 57\nkyc | [  P ] | 27\nkyc | [  y ] | 10\nkyc | [E] | 138\nkyc | [e] | 11\nkyc | [Y] | 1408\nkyc | [p] | 14\nkyc | [  p ] | 1\n(19 rows)"
+        },
+        {
+          "purpose": "Slash date order: check if first or second part exceeds 12",
+          "sql": "select sum(case when cast(substr(dob,1,2) as int)>12 then 1 else 0 end) first_gt12, sum(case when cast(substr(dob,4,2) as int)>12 then 1 else 0 end) second_gt12, count(*) from custmast where dob like '__/__/____'",
+          "result": "first_gt12 | second_gt12 | count_star()\n427 | 0 | 694\n(1 rows)"
+        },
+        {
+          "purpose": "Duplicate customers by name/email/phone",
+          "sql": "select count(*) from (select lower(email_addr) e, count(*) c from custmast where email_addr is not null group by 1 having count(*)>1)",
+          "result": "count_star()\n40\n(1 rows)"
+        },
+        {
+          "purpose": "Phone digit lengths and country prefix",
+          "sql": "select length(regexp_replace(ph_no,'[^0-9]','','g')) len, substr(regexp_replace(ph_no,'[^0-9]','','g'),1,1) d1, count(*) from custmast group by 1,2 order by 3 desc",
+          "result": "len | d1 | count_star()\n11 | 1 | 827\n10 | 5 | 173\n10 | 3 | 162\n10 | 7 | 156\n10 | 6 | 152\n10 | 2 | 149\n10 | 4 | 149\n10 | 9 | 139\n10 | 8 | 133\n(9 rows)"
+        },
+        {
+          "purpose": "Cust numbers outside 100000-102039 range and their duplication of other customers",
+          "sql": "select c.cust_no, c.cust_nm1, c.email_addr, c.ph_no, c.old_cust_ref, (select count(*) from custmast d where d.cust_no<>c.cust_no and lower(d.email_addr)=lower(c.email_addr)) dup_email, (select count(*) from acctmast a where a.cust_no=c.cust_no) accts from custmast c where cust_no>=102040 order by 1 limit 30",
+          "result": "CUST_NO | CUST_NM1 | EMAIL_ADDR | PH_NO | OLD_CUST_REF | dup_email | accts\n900000 | VALENCIA, REBECCA | REBECCA.VALENCIA100@YAHOO.COM | 2035495818 | X61497 | 1 | 0\n900001 | CHAVEZ, KERRY | KERRY.CHAVEZ972@HOTMAIL.COM | 1-618-590-7772 | None | 1 | 0\n900002 | TUCKER, THERESA | theresa.tucker878@yahoo.com | +1 380 394 1775 | None | 1 | 0\n900003 | WILLIAMS, MICHAEL | michael.williams83@yahoo.com | +1 355 436 6275 | None | 1 | 0\n900004 | Scott Duke | scott.duke820@yahoo.com | (837) 385-6943 | X53173 | 1 | 0\n900005 | Monica Nunez | monica.nunez713@icloud.com | +1 921 409 6498 | None | 1 | 0\n900006 | Jerry Bailey | jerry.bailey795@gmail.com | 1-645-288-2331 | None | 1 | 0\n900007 | Holly Vega | holly.vega743@gmail.com | 4849151230 | None | 1 | 0\n900008 | RICE, ZACHARY | zachary.rice570@gmail.com | 8017759202 | X73201 | 1 | 0\n900009 | NORMAN, BETH | beth.norman787@yahoo.com | 620.232.3042 | X33898 | 1 | 0\n900010 | HICKS, MITCHELL | mitchell.hicks514@outlook.com | 9274326941 | None | 1 | 0\n900011 |   Marie Moore  | marie.moore544@yahoo.com | 7485760906 | None | 1 | 0\n900012 | DAWSON, ZACHARY | zachary.dawson182@outlook.com | +1 349 991 0591 | None | 1 | 0\n900013 | GOULD, WILLIAM | WILLIAM.GOULD491@ICLOUD.COM | (474) 911-2053 | None | 1 | 0\n900014 | TURNER, ROBERT | robert.turner294@gmail.com | (533) 439-2928 | None | 1 | 0\n900015 | Alexander Evans | alexander.evans130@yahoo.com | (512) 390-8201 | None | 1 | 0\n900016 | YU, ASHLEY | ashley.yu178@icloud.com | +1 536 488 3254 | None | 1 | 0\n900017 | FOX, COREY | corey.fox946@hotmail.com | +1 757 424 0413 | None | 1 | 0\n900018 | PAYNE, PAUL | paul.payne698@gmail.com | +1 953 604 4139 | None | 1 | 0\n900019 | FLORES, RYAN | ryan.flores481@hotmail.com | +1 294 250 9031 | X56428 | 1 | 0\n900020 |   Stephen Beck  | stephen.beck447@yahoo.com | 4978590361 | None | 1 | 0\n900021 | Natalie Moore | NATALIE.MOORE114@ICLOUD.COM | (540) 363-4011 | None | 1 | 0\n900022 | Morgan Simon | morgan.simon139@hotmail.com | +1 846 594 4293 | None | 1 | 0\n900023 | Bobby Scott | BOBBY.SCOTT830@OUTLOOK.COM | +1 673 644 0044 | X21793 | 1 | 0\n900024 | HALL, BRIAN | brian.hall686@icloud.com | 2284279970 | X22170 | 1 | 0\n900025 | WONG, SAMUEL | samuel.wong998@outlook.com | (309) 648-9308 | None | 1 | 0\n900026 | Jill White | jill.white504@yahoo.com | 288.226.8223 | None | 1 | 0\n900027 | Amy Hurst | amy.hurst296@outlook.com | (232) 552-2675 | None | 1 | 0\n900028 | Derrick Ortiz | derrick.ortiz943@icloud.com | 1-594-823-9852 | X26867 | 1 | 0\n900029 | QUINN, BRANDY | brandy.quinn508@yahoo.com | +1 265 498 0328 | None | 1 | 0\n(30 rows, truncated at 30)"
+        }
+      ]
+    },
+    {
+      "target_table": "account",
+      "source_table": "ACCTMAST",
+      "mappings": [
+        {
+          "target_column": "account_id",
+          "source_columns": [
+            "ACCT_NO"
+          ],
+          "transform_type": "cast",
+          "rule": "CAST(ACCT_NO AS VARCHAR); 10-digit, no padding needed. Unique across 3129 rows.",
+          "confidence": 0.95,
+          "reasoning": "ACCT_NO is BIGINT, 3129 distinct of 3129 rows, all 10 digits; TXNHIST.ACCT_NO uses the same format.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "customer_id",
+          "source_columns": [
+            "ACCTMAST.CUST_NO"
+          ],
+          "transform_type": "format",
+          "rule": "'CU' || LPAD(CAST(CUST_NO AS VARCHAR), 6, '0'), as per the decided customer key format.",
+          "confidence": 0.6,
+          "reasoning": "Format follows decided key. However 30 accounts reference CUST_NO 800000-800029, which do not exist in CUSTMAST (CUSTMAST has 9000xx duplicates instead); I tested offset +100000 mapping and branch/open date did not line up, so no reliable remap exists.",
+          "risks": [
+            "30 accounts have orphan customer_id (CU800000-CU800029) with no parent in customer; need business decision (reject, remap or create customers)",
+            "Accounts do not reference the excluded 9000xx duplicate customers"
+          ],
+          "needs_review": true
+        },
+        {
+          "target_column": "product_category",
+          "source_columns": [
+            "ACCTMAST.ACCT_TYP_CD"
+          ],
+          "transform_type": "code_lookup",
+          "rule": "Trim/upper; 'CA' or '01' -> 'CURRENT'; 'SA' or '02' -> 'SAVINGS'; 'TD' or '03' -> 'TERM_DEPOSIT'.",
+          "confidence": 0.85,
+          "reasoning": "Two coding schemes mixed. Cross-tab: CA and 01 both have CHQ_BK_FLG populated and some negative balances (overdrafts); SA/02 and TD/03 have null cheque flag and no negative balances, consistent with 01=CA. 02 vs 03 -> SA vs TD inferred from ordering, not directly verified.",
+          "risks": [
+            "02=SAVINGS and 03=TERM_DEPOSIT inferred from parallel code order (counts 562/171 vs SA 624/TD 207 proportional)"
+          ],
+          "needs_review": false
+        },
+        {
+          "target_column": "currency",
+          "source_columns": [
+            "ACCTMAST.CCY"
+          ],
+          "transform_type": "code_lookup",
+          "rule": "Trim and uppercase; map ISO numeric codes: 840->USD, 826->GBP, 682->SAR, 586->PKR, 978->EUR, 784->AED; alphabetic values (any case) pass through uppercased.",
+          "confidence": 0.9,
+          "reasoning": "18 variants seen: upper alpha, lower alpha (usd, gbp, ...) and numeric 840/826/682/586/978/784, all standard ISO 4217 numeric codes matching the six alpha currencies.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "working_balance",
+          "source_columns": [
+            "ACCTMAST.CUR_BAL_MINOR"
+          ],
+          "transform_type": "unit_conversion",
+          "rule": "CAST(CUR_BAL_MINOR AS DECIMAL(18,2)) / 100, rounded to 2 decimals; negative preserved as overdrawn.",
+          "confidence": 0.8,
+          "reasoning": "Column name says minor units; values are integers up to 21,133,895 with min -197,692; negatives only on current accounts. Assumes 2 decimal places for all currencies (including PKR/AED/SAR) which fits ISO minor units.",
+          "risks": [
+            "Assumes all currencies use 100 minor units"
+          ],
+          "needs_review": false
+        },
+        {
+          "target_column": "opening_date",
+          "source_columns": [
+            "ACCTMAST.OPN_DT"
+          ],
+          "transform_type": "parse_date",
+          "rule": "Parse VARCHAR 'DD-MON-YYYY' (English month abbreviation, e.g. 21-MAY-2013) to DATE, strptime '%d-%b-%Y'.",
+          "confidence": 0.92,
+          "reasoning": "All values match pattern 99-AAA-9999; strptime parsed all 3129 rows, range 2005-07-11 to 2026-06-30; no account opens before its customer.",
+          "risks": [
+            "Some opening dates are in 2026 (future relative to some data)"
+          ],
+          "needs_review": false
+        },
+        {
+          "target_column": "account_status",
+          "source_columns": [
+            "ACCTMAST.STAT_CD"
+          ],
+          "transform_type": "code_lookup",
+          "rule": "Trim and uppercase; 'A'->'ACTIVE', 'D'->'DORMANT', 'C'->'CLOSED'.",
+          "confidence": 0.8,
+          "reasoning": "Mixed-case codes A/a, D/d, C/c. All 155 C rows have zero balance, supporting Closed; D inferred as Dormant (non-zero balances).",
+          "risks": [
+            "D=DORMANT is inferred from standard convention, not documented"
+          ],
+          "needs_review": false
+        },
+        {
+          "target_column": "branch_code",
+          "source_columns": [
+            "ACCTMAST.BR_CD"
+          ],
+          "transform_type": "format",
+          "rule": "'BR' || LPAD(CAST(BR_CD AS VARCHAR), 3, '0'), e.g. 4 -> 'BR004', 12 -> 'BR012'.",
+          "confidence": 0.88,
+          "reasoning": "BR_CD integer 1-12, no nulls. Account branch differs from customer branch for ~9% of accounts, so account's own BR_CD is used.",
+          "risks": [],
+          "needs_review": false
+        }
+      ],
+      "unused_source_columns": [
+        "ACCTMAST.CHQ_BK_FLG",
+        "ACCTMAST.FILLER_01"
+      ],
+      "data_quality_notes": [
+        "30 accounts (CUST_NO 800000-800029) have no matching customer in CUSTMAST: orphan FKs.",
+        "CUSTMAST duplicates (CUST_NO>=900000) are excluded from customer, and no accounts reference them.",
+        "Mixed code schemes in ACCT_TYP_CD (CA/SA/TD vs 01/02/03), CCY (alpha upper/lower/numeric) and STAT_CD (case).",
+        "CHQ_BK_FLG null for savings/TD; not needed in target.",
+        "All closed accounts have zero balance; 155 accounts."
+      ],
+      "evidence": [
+        {
+          "purpose": "Cross-tab account type code vs cheque book flag and balance stats",
+          "sql": "SELECT ACCT_TYP_CD, CHQ_BK_FLG, COUNT(*) n, MIN(CUR_BAL_MINOR) mn, MAX(CUR_BAL_MINOR) mx, SUM(CASE WHEN CUR_BAL_MINOR<0 THEN 1 ELSE 0 END) neg FROM ACCTMAST GROUP BY 1,2 ORDER BY 1,2",
+          "result": "ACCT_TYP_CD | CHQ_BK_FLG | n | mn | mx | neg\n01 | N | 396 | -195880 | 15939574 | 18\n01 | Y | 352 | -197692 | 17015954 | 10\n02 | None | 562 | 0 | 21133895 | 0\n03 | None | 171 | 0 | 6515218 | 0\nCA | N | 419 | -197543 | 14453104 | 18\nCA | Y | 398 | -193016 | 14389606 | 22\nSA | None | 624 | 0 | 12054199 | 0\nTD | None | 207 | 0 | 12197964 | 0\n(8 rows)"
+        },
+        {
+          "purpose": "List currency variants",
+          "sql": "SELECT CCY, COUNT(*) n FROM ACCTMAST GROUP BY 1 ORDER BY 2 DESC",
+          "result": "CCY | n\nUSD | 1512\nGBP | 329\nAED | 296\nPKR | 216\nSAR | 210\nEUR | 164\nusd | 144\n840 | 91\ngbp | 30\nsar | 26\naed | 21\npkr | 20\n826 | 20\n682 | 15\neur | 13\n586 | 9\n978 | 7\n784 | 6\n(18 rows)"
+        },
+        {
+          "purpose": "Orphans: account customers missing from CUSTMAST or in duplicate range",
+          "sql": "SELECT SUM(CASE WHEN c.CUST_NO IS NULL THEN 1 ELSE 0 END) orphan, SUM(CASE WHEN a.CUST_NO>=900000 THEN 1 ELSE 0 END) dup_ref, SUM(CASE WHEN a.CUST_NO>=800000 THEN 1 ELSE 0 END) ge800, COUNT(*) n FROM ACCTMAST a LEFT JOIN CUSTMAST c ON a.CUST_NO=c.CUST_NO",
+          "result": "orphan | dup_ref | ge800 | n\n30 | 0 | 30 | 3129\n(1 rows)"
+        },
+        {
+          "purpose": "Look at customers >=800000 and the 900000 duplicates",
+          "sql": "SELECT CUST_NO, CUST_NM1, OPN_DT FROM CUSTMAST WHERE CUST_NO>=800000 ORDER BY 1 LIMIT 30",
+          "result": "CUST_NO | CUST_NM1 | OPN_DT\n900000 | VALENCIA, REBECCA | 20141012\n900001 | CHAVEZ, KERRY | 20140218\n900002 | TUCKER, THERESA | 20180812\n900003 | WILLIAMS, MICHAEL | 20141108\n900004 | Scott Duke | 20220212\n900005 | Monica Nunez | 20131229\n900006 | Jerry Bailey | 20221206\n900007 | Holly Vega | 20181010\n900008 | RICE, ZACHARY | 20231024\n900009 | NORMAN, BETH | 20251018\n900010 | HICKS, MITCHELL | 20150413\n900011 |   Marie Moore  | 20180215\n900012 | DAWSON, ZACHARY | 20170927\n900013 | GOULD, WILLIAM | 20140203\n900014 | TURNER, ROBERT | 20110825\n900015 | Alexander Evans | 20250403\n900016 | YU, ASHLEY | 20240325\n900017 | FOX, COREY | 20250321\n900018 | PAYNE, PAUL | 20161016\n900019 | FLORES, RYAN | 20220508\n900020 |   Stephen Beck  | 20210107\n900021 | Natalie Moore | 20130302\n900022 | Morgan Simon | 20200107\n900023 | Bobby Scott | 20110412\n900024 | HALL, BRIAN | 20120508\n900025 | WONG, SAMUEL | 20200616\n900026 | Jill White | 20140327\n900027 | Amy Hurst | 20131025\n900028 | Derrick Ortiz | 20240813\n900029 | QUINN, BRANDY | 20200326\n(30 rows, truncated at 30)"
+        },
+        {
+          "purpose": "Status vs balance and date range",
+          "sql": "SELECT UPPER(STAT_CD) s, COUNT(*) n, SUM(CASE WHEN CUR_BAL_MINOR=0 THEN 1 ELSE 0 END) zero, MIN(CUR_BAL_MINOR) mn, MAX(CUR_BAL_MINOR) mx FROM ACCTMAST GROUP BY 1",
+          "result": "s | n | zero | mn | mx\nC | 155 | 155 | 0 | 0\nA | 2607 | 0 | -197692 | 21133895\nD | 367 | 0 | -189924 | 12054199\n(3 rows)"
+        },
+        {
+          "purpose": "Date parse range check",
+          "sql": "SELECT MIN(strptime(OPN_DT,'%d-%b-%Y')) mn, MAX(strptime(OPN_DT,'%d-%b-%Y')) mx, COUNT(*) n FROM ACCTMAST",
+          "result": "mn | mx | n\n2005-07-11 00:00:00 | 2026-06-30 00:00:00 | 3129\n(1 rows)"
+        },
+        {
+          "purpose": "Test if orphan 8000xx custs map to 9000xx duplicates (offset 100000) via branch and open date",
+          "sql": "SELECT a.CUST_NO, COUNT(*) accts, MIN(a.BR_CD) brmin, MAX(a.BR_CD) brmax, MIN(c.BR_CD) cbr, MIN(strptime(a.OPN_DT,'%d-%b-%Y')) first_open, MIN(c.OPN_DT) cust_open FROM ACCTMAST a LEFT JOIN CUSTMAST c ON c.CUST_NO=a.CUST_NO+100000 WHERE a.CUST_NO>=800000 GROUP BY 1 ORDER BY 1 LIMIT 30",
+          "result": "CUST_NO | accts | brmin | brmax | cbr | first_open | cust_open\n800000 | 1 | 8 | 8 | 5 | 2009-02-26 00:00:00 | 20141012\n800001 | 1 | 5 | 5 | 3 | 2008-07-22 00:00:00 | 20140218\n800002 | 1 | 2 | 2 | 4 | 2013-10-22 00:00:00 | 20180812\n800003 | 1 | 11 | 11 | 4 | 2011-11-21 00:00:00 | 20141108\n800004 | 1 | 8 | 8 | 7 | 2012-09-23 00:00:00 | 20220212\n800005 | 1 | 3 | 3 | 6 | 2009-03-10 00:00:00 | 20131229\n800006 | 1 | 8 | 8 | 9 | 2012-02-25 00:00:00 | 20221206\n800007 | 1 | 6 | 6 | 9 | 2008-03-26 00:00:00 | 20181010\n800008 | 1 | 4 | 4 | 7 | 2008-02-06 00:00:00 | 20231024\n800009 | 1 | 5 | 5 | 12 | 2010-11-27 00:00:00 | 20251018\n800010 | 1 | 8 | 8 | 2 | 2015-08-18 00:00:00 | 20150413\n800011 | 1 | 5 | 5 | 11 | 2009-01-13 00:00:00 | 20180215\n800012 | 1 | 12 | 12 | 4 | 2015-03-19 00:00:00 | 20170927\n800013 | 1 | 8 | 8 | 11 | 2013-08-21 00:00:00 | 20140203\n800014 | 1 | 5 | 5 | 11 | 2013-06-12 00:00:00 | 20110825\n800015 | 1 | 1 | 1 | 5 | 2012-03-03 00:00:00 | 20250403\n800016 | 1 | 11 | 11 | 3 | 2014-08-16 00:00:00 | 20240325\n800017 | 1 | 5 | 5 | 4 | 2015-07-13 00:00:00 | 20250321\n800018 | 1 | 4 | 4 | 7 | 2015-02-18 00:00:00 | 20161016\n800019 | 1 | 1 | 1 | 9 | 2012-04-13 00:00:00 | 20220508\n800020 | 1 | 12 | 12 | 3 | 2014-06-21 00:00:00 | 20210107\n800021 | 1 | 10 | 10 | 1 | 2012-04-08 00:00:00 | 20130302\n800022 | 1 | 2 | 2 | 9 | 2012-03-28 00:00:00 | 20200107\n800023 | 1 | 4 | 4 | 1 | 2015-01-01 00:00:00 | 20110412\n800024 | 1 | 10 | 10 | 6 | 2008-04-08 00:00:00 | 20120508\n800025 | 1 | 12 | 12 | 7 | 2011-04-13 00:00:00 | 20200616\n800026 | 1 | 1 | 1 | 5 | 2011-04-01 00:00:00 | 20140327\n800027 | 1 | 11 | 11 | 1 | 2011-02-03 00:00:00 | 20131025\n800028 | 1 | 11 | 11 | 5 | 2014-04-30 00:00:00 | 20240813\n800029 | 1 | 12 | 12 | 2 | 2013-02-01 00:00:00 | 20200326\n(30 rows, truncated at 30)"
+        },
+        {
+          "purpose": "Check accounts opened before customer open date, and account branch vs customer branch",
+          "sql": "SELECT COUNT(*) n, SUM(CASE WHEN a.BR_CD=c.BR_CD THEN 1 ELSE 0 END) same_br, SUM(CASE WHEN strptime(a.OPN_DT,'%d-%b-%Y') < strptime(CAST(c.OPN_DT AS VARCHAR),'%Y%m%d') THEN 1 ELSE 0 END) before_cust FROM ACCTMAST a JOIN CUSTMAST c ON c.CUST_NO=a.CUST_NO",
+          "result": "n | same_br | before_cust\n3099 | 2805 | 0\n(1 rows)"
+        }
+      ]
+    },
+    {
+      "target_table": "loan",
+      "source_table": "LNMAST",
+      "mappings": [
+        {
+          "target_column": "loan_id",
+          "source_columns": [
+            "LNMAST.LN_REF"
+          ],
+          "transform_type": "normalize",
+          "rule": "TRIM(LN_REF) (source is right-padded with spaces to 16 chars; e.g. 'LN2012000045    ' -> 'LN2012000045').",
+          "confidence": 0.92,
+          "reasoning": "All 601 LN_REF values are unique and space-padded (query: padded=601); trimming yields clean unique key.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "customer_id",
+          "source_columns": [
+            "LNMAST.CUST_NO"
+          ],
+          "transform_type": "format",
+          "rule": "'CU' || LPAD(CAST(CUST_NO AS VARCHAR), 6, '0'), matching customer.customer_id format.",
+          "confidence": 0.93,
+          "reasoning": "Decided customer key format; all 601 loans have parents in CUSTMAST and none are in the >=900000 duplicate range (orphan=0, dup_range=0).",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "product_type",
+          "source_columns": [
+            "LNMAST.LN_PROD"
+          ],
+          "transform_type": "code_lookup",
+          "rule": "UPPER(TRIM(LN_PROD)): 'PL'->'PERSONAL', 'HL'->'MORTGAGE', 'AL'->'AUTO'.",
+          "confidence": 0.9,
+          "reasoning": "Profile ranges support meaning: HL has 180-360 month tenors and 100k-900k amounts (mortgage), AL 36-84 months mid-size (auto), PL 12-60 months small (personal).",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "principal_amount",
+          "source_columns": [
+            "LNMAST.ORIG_AMT"
+          ],
+          "transform_type": "direct",
+          "rule": "Copy ORIG_AMT (already DECIMAL(18,2) in major units).",
+          "confidence": 0.93,
+          "reasoning": "Values range 2051.13 to 899316.54 with 2 decimals, consistent with major units; OS_AMT never exceeds ORIG_AMT.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "outstanding_balance",
+          "source_columns": [
+            "LNMAST.OS_AMT"
+          ],
+          "transform_type": "direct",
+          "rule": "Copy OS_AMT (already DECIMAL(18,2) in major units).",
+          "confidence": 0.92,
+          "reasoning": "Decimal major units, range 0.00 to 767573.81, never greater than ORIG_AMT.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "interest_rate",
+          "source_columns": [
+            "LNMAST.INT_RT"
+          ],
+          "transform_type": "unit_conversion",
+          "rule": "INT_RT * 100, rounded to 4 decimals (fraction to percent; 0.0581 -> 5.8100).",
+          "confidence": 0.93,
+          "reasoning": "INT_RT ranges 0.0355-0.18 (fractions); target expects percentage like 7.25.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "currency",
+          "source_columns": [
+            "LNMAST.CCY_CD"
+          ],
+          "transform_type": "code_lookup",
+          "rule": "TRIM and UPPER; map numeric ISO 4217 codes to alpha: '840'->'USD', '826'->'GBP', '586'->'PKR'; alpha codes (USD, GBP, AED, EUR, SAR, PKR, incl. lowercase variants) pass through uppercased. Any other numeric code must be looked up in the ISO 4217 table.",
+          "confidence": 0.9,
+          "reasoning": "Distinct values: USD, usd, 840 (27), 826 (1), 586 (1), GBP, gbp, AED, aed, EUR, SAR, PKR; numeric codes are ISO 4217 numerics.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "start_date",
+          "source_columns": [
+            "LNMAST.DISB_DT"
+          ],
+          "transform_type": "parse_date",
+          "rule": "CAST(DISB_DT AS DATE); format is uniformly YYYY-MM-DD.",
+          "confidence": 0.93,
+          "reasoning": "Pattern 9999-99-99 on 100% of rows; range 2012-01-19 to 2026-10-26.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "maturity_date",
+          "source_columns": [
+            "LNMAST.DISB_DT",
+            "LNMAST.TENOR_MTHS"
+          ],
+          "transform_type": "derived",
+          "rule": "CAST(DISB_DT AS DATE) + TENOR_MTHS months (e.g. DATE_ADD interval; end-of-month clamped).",
+          "confidence": 0.8,
+          "reasoning": "No maturity column in legacy; tenor in months (12-360) added to disbursement date is the only available derivation. Month-end handling is an assumption.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "loan_status",
+          "source_columns": [
+            "LNMAST.WO_FLG",
+            "LNMAST.OS_AMT",
+            "LNMAST.DPD"
+          ],
+          "transform_type": "derived",
+          "rule": "If UPPER(TRIM(WO_FLG))='Y' -> 'WRITTEN_OFF'; else if OS_AMT=0 -> 'CLOSED'; else if DPD>0 -> 'OVERDUE'; else 'CURRENT'.",
+          "confidence": 0.85,
+          "reasoning": "Cross-tab: WO=Y 35 rows all DPD>=201 with OS>0; WO=N with OS=0 293 rows all DPD=0 (closed); WO=N DPD 3-175 26 rows (overdue); 247 others current. Precedence is inferred.",
+          "risks": [],
+          "needs_review": false
+        }
+      ],
+      "unused_source_columns": [],
+      "data_quality_notes": [
+        "LN_REF is space-padded in all rows; trim before use.",
+        "Currency has mixed case and numeric ISO codes (840, 826, 586).",
+        "No maturity date in legacy; derived from DISB_DT + TENOR_MTHS.",
+        "Some DISB_DT values are in the future (max 2026-10-26); confirm with business.",
+        "Loan status is derived; 293 zero-balance loans are treated as CLOSED, written-off loans all have positive OS_AMT.",
+        "LNMAST.CUST_NO is unique per loan (601 distinct) and all customers exist in CUSTMAST; none are in the duplicate >=900000 range."
+      ],
+      "evidence": [
+        {
+          "purpose": "Cross-tab status signals",
+          "sql": "select WO_FLG, DPD>0 as late, OS_AMT=0 as zero_os, count(*), min(DPD), max(DPD), min(OS_AMT), max(OS_AMT) from LNMAST group by all order by all",
+          "result": "WO_FLG | late | zero_os | count_star() | min(DPD) | max(DPD) | min(OS_AMT) | max(OS_AMT)\nN | False | False | 247 | 0 | 0 | 435.66 | 751962.31\nN | False | True | 293 | 0 | 0 | 0.00 | 0.00\nN | True | False | 26 | 3 | 175 | 1074.79 | 631821.60\nY | True | False | 35 | 201 | 699 | 195.19 | 767573.81\n(4 rows)"
+        },
+        {
+          "purpose": "Currency values",
+          "sql": "select CCY_CD, count(*) from LNMAST group by all order by 2 desc",
+          "result": "CCY_CD | count_star()\nUSD | 463\nusd | 50\n840 | 27\nGBP | 17\nAED | 15\nEUR | 9\nSAR | 8\nPKR | 6\naed | 2\ngbp | 2\n826 | 1\n586 | 1\n(12 rows)"
+        },
+        {
+          "purpose": "Orphan customers and sanity",
+          "sql": "select count(*) total, sum(case when c.CUST_NO is null then 1 else 0 end) orphan, sum(case when l.CUST_NO>=900000 then 1 else 0 end) dup_range, sum(case when l.OS_AMT>l.ORIG_AMT then 1 else 0 end) os_gt_orig, min(l.DISB_DT), max(l.DISB_DT), sum(case when trim(l.LN_REF)<>l.LN_REF then 1 else 0 end) padded from LNMAST l left join CUSTMAST c on c.CUST_NO=l.CUST_NO",
+          "result": "total | orphan | dup_range | os_gt_orig | min(l.DISB_DT) | max(l.DISB_DT) | padded\n601 | 0 | 0 | 0 | 2012-01-19 | 2026-10-26 | 601\n(1 rows)"
+        },
+        {
+          "purpose": "Product vs tenor and rate ranges",
+          "sql": "select LN_PROD, count(*), min(TENOR_MTHS), max(TENOR_MTHS), min(ORIG_AMT), max(ORIG_AMT), min(INT_RT), max(INT_RT) from LNMAST group by all",
+          "result": "LN_PROD | count_star() | min(TENOR_MTHS) | max(TENOR_MTHS) | min(ORIG_AMT) | max(ORIG_AMT) | min(INT_RT) | max(INT_RT)\nHL | 121 | 180 | 360 | 101347.40 | 899316.54 | 0.035500 | 0.074900\nPL | 344 | 12 | 60 | 2051.13 | 49832.75 | 0.085200 | 0.180000\nAL | 136 | 36 | 84 | 10744.50 | 79404.55 | 0.045200 | 0.110000\n(3 rows)"
+        }
+      ]
+    },
+    {
+      "target_table": "transaction",
+      "source_table": "TXNHIST",
+      "mappings": [
+        {
+          "target_column": "transaction_id",
+          "source_columns": [
+            "TXNHIST.TXN_SEQ"
+          ],
+          "transform_type": "cast",
+          "rule": "CAST(TXN_SEQ AS VARCHAR). 8-digit, unique across 22401 rows, no padding.",
+          "confidence": 0.95,
+          "reasoning": "TXN_SEQ is unique (22401 distinct, 22401 rows), no nulls.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "account_id",
+          "source_columns": [
+            "TXNHIST.ACCT_NO"
+          ],
+          "transform_type": "cast",
+          "rule": "CAST(ACCT_NO AS VARCHAR), matching account.account_id (10-digit, no padding).",
+          "confidence": 0.96,
+          "reasoning": "Query showed 0 TXNHIST rows with ACCT_NO missing from ACCTMAST; same format as decided account key.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "booking_date",
+          "source_columns": [
+            "TXNHIST.POST_DT"
+          ],
+          "transform_type": "parse_date",
+          "rule": "Parse integer YYYYMMDD (e.g. 20260801) to DATE using strptime(CAST(POST_DT AS VARCHAR),'%Y%m%d').",
+          "confidence": 0.95,
+          "reasoning": "All 22401 values are 8-digit and parse as valid YYYYMMDD dates (0 failures); range 20260101-20261130.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "value_date",
+          "source_columns": [
+            "TXNHIST.VAL_DT",
+            "TXNHIST.POST_DT"
+          ],
+          "transform_type": "parse_date",
+          "rule": "If VAL_DT is NULL use the booking_date (parsed POST_DT); otherwise parse VAL_DT as YYYYMMDD to DATE. COALESCE(VAL_DT, POST_DT) then strptime '%Y%m%d'.",
+          "confidence": 0.92,
+          "reasoning": "1145 rows (5.1%) have NULL VAL_DT; target says equals booking_date when unspecified. All non-null values parse; VAL_DT is never before POST_DT, after in 2239 rows.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "amount",
+          "source_columns": [
+            "TXNHIST.TXN_AMT"
+          ],
+          "transform_type": "derived",
+          "rule": "ABS(TXN_AMT) as DECIMAL(18,2). Source is already in major units (DECIMAL with 2 decimals, no scaling).",
+          "confidence": 0.93,
+          "reasoning": "TXN_AMT is signed DECIMAL(18,2), range -14997.59..14998.05; no zeros seen in cross-tab; sign conveys direction so absolute value needed.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "direction",
+          "source_columns": [
+            "TXNHIST.TXN_AMT"
+          ],
+          "transform_type": "derived",
+          "rule": "If TXN_AMT < 0 then 'DEBIT'; if TXN_AMT > 0 then 'CREDIT'. (No zero amounts observed; treat 0 by TXN_CD default: 500 -> CREDIT, else DEBIT.)",
+          "confidence": 0.93,
+          "reasoning": "Cross-tab: 'Transfer to', ATM withdrawal, POS, maintenance fee are all negative; 'Transfer from', cash deposit, interest credit are all positive.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "currency",
+          "source_columns": [
+            "TXNHIST.CCY"
+          ],
+          "transform_type": "normalize",
+          "rule": "UPPER(TRIM(CCY)); values are already 3-letter ISO codes (USD, GBP, AED, PKR, SAR, EUR).",
+          "confidence": 0.93,
+          "reasoning": "Profile: 6 distinct values, all pattern 'AAA', no numeric or lowercase variants.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "transaction_type",
+          "source_columns": [
+            "TXNHIST.TXN_CD"
+          ],
+          "transform_type": "code_lookup",
+          "rule": "'100' -> TRANSFER; '200' -> CASH; '300' -> CARD; '400' -> FEE; '500' -> INTEREST.",
+          "confidence": 0.92,
+          "reasoning": "Cross-tab with narrative: 100 = Transfer to/from, 200 = ATM withdrawal / Cash deposit, 300 = POS purchases, 400 = Monthly account maintenance fee, 500 = Interest credit for period.",
+          "risks": [],
+          "needs_review": false
+        },
+        {
+          "target_column": "narrative",
+          "source_columns": [
+            "TXNHIST.NARR1",
+            "TXNHIST.NARR2"
+          ],
+          "transform_type": "derived",
+          "rule": "Concatenate NARR1 || NARR2 directly with no separator and without trimming each part (the text is split at a fixed 20 chars, mid-word, and spaces at the join are significant, e.g. 'Cash deposit at bran'+'ch counter'; 'Transfer from Robert'+' Velez ref 86487'). Trim only leading/trailing whitespace of the final result.",
+          "confidence": 0.88,
+          "reasoning": "NARR1 is 20 chars (19 in 2 rows) with trailing spaces in 5035 rows; NARR2 has leading spaces in some rows, so spaces at the join are real word separators. Cannot confirm the original full text length.",
+          "risks": [],
+          "needs_review": false
+        }
+      ],
+      "unused_source_columns": [],
+      "data_quality_notes": [
+        "NARR1 is truncated to 20 characters and continued in NARR2; joins mid-word, so concatenate without trimming the parts.",
+        "VAL_DT is NULL in 1145 rows (5.1%); default to booking date. VAL_DT is after POST_DT in 2239 rows, and the max VAL_DT (20261202) is later than the max POST_DT.",
+        "All TXNHIST account numbers exist in ACCTMAST (0 orphans); 2772 of 3129 accounts have transactions.",
+        "TXN_AMT is signed; the target needs absolute amount plus a direction column.",
+        "Transaction CCY was not cross-checked against the account currency in ACCTMAST, which has messy currency values (lowercase and numeric codes)."
+      ],
+      "evidence": [
+        {
+          "purpose": "Cross-tab TXN_CD against narrative prefix and sign",
+          "sql": "SELECT TXN_CD, left(NARR1,12) p, count(*) n, sum(case when TXN_AMT<0 then 1 else 0 end) neg, sum(case when TXN_AMT>0 then 1 else 0 end) pos, sum(case when TXN_AMT=0 then 1 else 0 end) zero FROM TXNHIST GROUP BY 1,2 ORDER BY 1, n DESC LIMIT 30",
+          "result": "TXN_CD | p | n | neg | pos | zero\n100 | Transfer to  | 3916 | 3916 | 0 | 0\n100 | Transfer fro | 3886 | 0 | 3886 | 0\n200 | ATM withdraw | 1721 | 1721 | 0 | 0\n200 | Cash deposit | 1699 | 0 | 1699 | 0\n300 | POS Williams | 133 | 133 | 0 | 0\n300 | POS Rodrigue | 66 | 66 | 0 | 0\n300 | POS Hernande | 58 | 58 | 0 | 0\n300 | POS Johnson, | 57 | 57 | 0 | 0\n300 | POS Gonzalez | 54 | 54 | 0 | 0\n300 | POS Thompson | 50 | 50 | 0 | 0\n300 | POS Anderson | 48 | 48 | 0 | 0\n300 | POS Martinez | 47 | 47 | 0 | 0\n300 | POS Johnson- | 47 | 47 | 0 | 0\n300 | POS Johnson  | 46 | 46 | 0 | 0\n300 | POS Robinson | 40 | 40 | 0 | 0\n300 | POS Mitchell | 31 | 31 | 0 | 0\n300 | POS Campbell | 30 | 30 | 0 | 0\n300 | POS Richards | 29 | 29 | 0 | 0\n300 | POS Henderso | 28 | 28 | 0 | 0\n300 | POS Miller,  | 26 | 26 | 0 | 0\n300 | POS Peterson | 26 | 26 | 0 | 0\n300 | POS Reynolds | 25 | 25 | 0 | 0\n300 | POS Phillips | 25 | 25 | 0 | 0\n300 | POS Wilson,  | 23 | 23 | 0 | 0\n300 | POS Stephens | 22 | 22 | 0 | 0\n300 | POS Taylor,  | 22 | 22 | 0 | 0\n300 | POS Garcia,  | 20 | 20 | 0 | 0\n300 | POS Smith Lt | 19 | 19 | 0 | 0\n300 | POS Sullivan | 19 | 19 | 0 | 0\n300 | POS Alexande | 18 | 18 | 0 | 0\n(30 rows, truncated at 30)"
+        },
+        {
+          "purpose": "Check narrative split: lengths of NARR1 and padding",
+          "sql": "SELECT length(NARR1) l, count(*) n, sum(case when NARR1<>trim(NARR1) then 1 else 0 end) padded, sum(case when NARR2<>trim(NARR2) then 1 else 0 end) padded2, sum(case when NARR2='' then 1 else 0 end) empty2 FROM TXNHIST GROUP BY 1 ORDER BY 1",
+          "result": "l | n | padded | padded2 | empty2\n19 | 2 | 0 | 0 | 0\n20 | 22399 | 5035 | 2968 | 0\n(2 rows)"
+        },
+        {
+          "purpose": "Orphan accounts and date validity, value date relation",
+          "sql": "SELECT sum(case when ACCT_NO not in (select ACCT_NO from ACCTMAST) then 1 else 0 end) orphan, sum(case when VAL_DT is null then 1 else 0 end) nullval, sum(case when VAL_DT<POST_DT then 1 else 0 end) valbefore, sum(case when VAL_DT>POST_DT then 1 else 0 end) valafter, sum(case when try_strptime(cast(POST_DT as varchar),'%Y%m%d') is null then 1 else 0 end) badpost, sum(case when VAL_DT is not null and try_strptime(cast(VAL_DT as varchar),'%Y%m%d') is null then 1 else 0 end) badval FROM TXNHIST",
+          "result": "orphan | nullval | valbefore | valafter | badpost | badval\n0 | 1145 | 0 | 2239 | 0 | 0\n(1 rows)"
+        },
+        {
+          "purpose": "Check TXN_CD 400/500 meaning and padding location in NARR2",
+          "sql": "SELECT TXN_CD, min(NARR1) n1, min(NARR2) n2, sum(case when TXN_AMT<0 then 1 else 0 end) neg, sum(case when TXN_AMT>0 then 1 else 0 end) pos, sum(case when NARR2 like ' %' then 1 else 0 end) lead2, sum(case when NARR2 like '% ' then 1 else 0 end) trail2, sum(case when NARR1 like '% ' then 1 else 0 end) trail1, sum(case when NARR1 like ' %' then 1 else 0 end) lead1, count(distinct TXN_AMT) da FROM TXNHIST GROUP BY 1 ORDER BY 1",
+          "result": "TXN_CD | n1 | n2 | neg | pos | lead2 | trail2 | trail1 | lead1 | da\n100 | Transfer from Aaron  |  Abbott ref 94474 | 3916 | 3886 | 1227 | 0 | 1846 | 0 | 7792\n200 | ATM withdrawal Aaron |  Aaron | 1721 | 1699 | 252 | 0 | 486 | 0 | 14\n300 | POS Abbott LLC East  |  Aaron | 8925 | 0 | 1489 | 0 | 1569 | 0 | 8520\n400 | Monthly account main | tenance fee | 1120 | 0 | 0 | 0 | 0 | 0 | 4\n500 | Interest credit for  | period | 0 | 1134 | 0 | 0 | 1134 | 0 | 1119\n(5 rows)"
+        },
+        {
+          "purpose": "Sample of padded narratives",
+          "sql": "SELECT '['||NARR1||']' a, '['||NARR2||']' b, TXN_CD FROM TXNHIST WHERE NARR2<>trim(NARR2) OR NARR1<>trim(NARR1) LIMIT 12",
+          "result": "a | b | TXN_CD\n[Transfer from Karen ] | [Mack ref 32986] | 100\n[Transfer from Robert] | [ Velez ref 86487] | 100\n[POS Mcdowell, Ortiz ] | [and Lopez New Alexandrahaven] | 300\n[POS Brooks and Sons ] | [Robertville] | 300\n[POS Henderson, Diaz ] | [and Hill Fischerchester] | 300\n[Transfer to Patricia] | [ Sanders ref 32908] | 100\n[Transfer to Brandon ] | [Mitchell ref 15788] | 100\n[Transfer from Jared ] | [Smith ref 83994] | 100\n[Transfer to Jonathan] | [ Hansen ref 10383] | 100\n[POS Phillips, Arroyo] | [ and Pratt Nancyshire] | 300\n[Transfer from Jeremy] | [ Bennett ref 45283] | 100\n[Transfer from Karen ] | [Scott ref 32815] | 100\n(12 rows)"
+        }
+      ]
+    }
+  ]
+}

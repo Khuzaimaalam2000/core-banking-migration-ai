@@ -1,0 +1,689 @@
+{
+  "summary": {
+    "model": "claude-sonnet-5-5",
+    "columns_scored": 39,
+    "source_accuracy_pct": 100.0,
+    "transform_agreement_pct": 92.3,
+    "errors": 0,
+    "errors_caught_by_review": 0,
+    "silent_errors": 0,
+    "correct_but_flagged": 2,
+    "baseline_accuracy_pct": 48.7,
+    "junk_columns_identified": "6/6"
+  },
+  "columns": [
+    {
+      "target": "customer.customer_id",
+      "expected_source": [
+        "CUSTMAST.CUST_NO"
+      ],
+      "proposed_source": [
+        "CUSTMAST.CUST_NO"
+      ],
+      "expected_transform": "format",
+      "proposed_transform": "format",
+      "confidence": 0.85,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "CUSTMAST.CUST_NO",
+      "baseline_correct": true
+    },
+    {
+      "target": "customer.first_name",
+      "expected_source": [
+        "CUSTMAST.CUST_NM1"
+      ],
+      "proposed_source": [
+        "CUSTMAST.CUST_NM1"
+      ],
+      "expected_transform": "split_name",
+      "proposed_transform": "split_name",
+      "confidence": 0.85,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "CUSTMAST.CUST_NM1",
+      "baseline_correct": true
+    },
+    {
+      "target": "customer.last_name",
+      "expected_source": [
+        "CUSTMAST.CUST_NM1"
+      ],
+      "proposed_source": [
+        "CUSTMAST.CUST_NM1"
+      ],
+      "expected_transform": "split_name",
+      "proposed_transform": "split_name",
+      "confidence": 0.85,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "CUSTMAST.CUST_NM1",
+      "baseline_correct": true
+    },
+    {
+      "target": "customer.date_of_birth",
+      "expected_source": [
+        "CUSTMAST.DOB"
+      ],
+      "proposed_source": [
+        "CUSTMAST.DOB"
+      ],
+      "expected_transform": "parse_date",
+      "proposed_transform": "parse_date",
+      "confidence": 0.88,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "CUSTMAST.OPN_DT",
+      "baseline_correct": false
+    },
+    {
+      "target": "customer.gender",
+      "expected_source": [
+        "CUSTMAST.SEX"
+      ],
+      "proposed_source": [
+        "CUSTMAST.SEX"
+      ],
+      "expected_transform": "code_lookup",
+      "proposed_transform": "code_lookup",
+      "confidence": 0.7,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": true,
+      "baseline_source": "CUSTMAST.EMAIL_ADDR",
+      "baseline_correct": false
+    },
+    {
+      "target": "customer.nationality",
+      "expected_source": [
+        "CUSTMAST.NATL"
+      ],
+      "proposed_source": [
+        "CUSTMAST.NATL"
+      ],
+      "expected_transform": "code_lookup",
+      "proposed_transform": "code_lookup",
+      "confidence": 0.88,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "CUSTMAST.NATL",
+      "baseline_correct": true
+    },
+    {
+      "target": "customer.residence_country",
+      "expected_source": [
+        "CUSTMAST.RES_CTRY"
+      ],
+      "proposed_source": [
+        "CUSTMAST.RES_CTRY"
+      ],
+      "expected_transform": "code_lookup",
+      "proposed_transform": "code_lookup",
+      "confidence": 0.88,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "CUSTMAST.RES_CTRY",
+      "baseline_correct": true
+    },
+    {
+      "target": "customer.email",
+      "expected_source": [
+        "CUSTMAST.EMAIL_ADDR"
+      ],
+      "proposed_source": [
+        "CUSTMAST.EMAIL_ADDR"
+      ],
+      "expected_transform": "normalize",
+      "proposed_transform": "normalize",
+      "confidence": 0.93,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "CUSTMAST.EMAIL_ADDR",
+      "baseline_correct": true
+    },
+    {
+      "target": "customer.phone",
+      "expected_source": [
+        "CUSTMAST.PH_NO"
+      ],
+      "proposed_source": [
+        "CUSTMAST.PH_NO"
+      ],
+      "expected_transform": "normalize",
+      "proposed_transform": "format",
+      "confidence": 0.85,
+      "source_correct": true,
+      "transform_agrees": false,
+      "flagged": false,
+      "baseline_source": "CUSTMAST.PH_NO",
+      "baseline_correct": true
+    },
+    {
+      "target": "customer.kyc_status",
+      "expected_source": [
+        "CUSTMAST.KYC_FLG"
+      ],
+      "proposed_source": [
+        "CUSTMAST.KYC_FLG"
+      ],
+      "expected_transform": "code_lookup",
+      "proposed_transform": "code_lookup",
+      "confidence": 0.82,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "CUSTMAST.KYC_FLG",
+      "baseline_correct": true
+    },
+    {
+      "target": "customer.onboarding_date",
+      "expected_source": [
+        "CUSTMAST.OPN_DT"
+      ],
+      "proposed_source": [
+        "CUSTMAST.OPN_DT"
+      ],
+      "expected_transform": "parse_date",
+      "proposed_transform": "parse_date",
+      "confidence": 0.9,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "CUSTMAST.DOB",
+      "baseline_correct": false
+    },
+    {
+      "target": "customer.branch_code",
+      "expected_source": [
+        "CUSTMAST.BR_CD"
+      ],
+      "proposed_source": [
+        "CUSTMAST.BR_CD"
+      ],
+      "expected_transform": "format",
+      "proposed_transform": "format",
+      "confidence": 0.9,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "CUSTMAST.BR_CD",
+      "baseline_correct": true
+    },
+    {
+      "target": "account.account_id",
+      "expected_source": [
+        "ACCTMAST.ACCT_NO"
+      ],
+      "proposed_source": [
+        "ACCTMAST.ACCT_NO"
+      ],
+      "expected_transform": "cast",
+      "proposed_transform": "cast",
+      "confidence": 0.95,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "ACCTMAST.CCY",
+      "baseline_correct": false
+    },
+    {
+      "target": "account.customer_id",
+      "expected_source": [
+        "ACCTMAST.CUST_NO"
+      ],
+      "proposed_source": [
+        "ACCTMAST.CUST_NO"
+      ],
+      "expected_transform": "format",
+      "proposed_transform": "format",
+      "confidence": 0.6,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": true,
+      "baseline_source": "ACCTMAST.CUST_NO",
+      "baseline_correct": true
+    },
+    {
+      "target": "account.product_category",
+      "expected_source": [
+        "ACCTMAST.ACCT_TYP_CD"
+      ],
+      "proposed_source": [
+        "ACCTMAST.ACCT_TYP_CD"
+      ],
+      "expected_transform": "code_lookup",
+      "proposed_transform": "code_lookup",
+      "confidence": 0.85,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "ACCTMAST.STAT_CD",
+      "baseline_correct": false
+    },
+    {
+      "target": "account.currency",
+      "expected_source": [
+        "ACCTMAST.CCY"
+      ],
+      "proposed_source": [
+        "ACCTMAST.CCY"
+      ],
+      "expected_transform": "code_lookup",
+      "proposed_transform": "code_lookup",
+      "confidence": 0.9,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "ACCTMAST.CCY",
+      "baseline_correct": true
+    },
+    {
+      "target": "account.working_balance",
+      "expected_source": [
+        "ACCTMAST.CUR_BAL_MINOR"
+      ],
+      "proposed_source": [
+        "ACCTMAST.CUR_BAL_MINOR"
+      ],
+      "expected_transform": "unit_conversion",
+      "proposed_transform": "unit_conversion",
+      "confidence": 0.8,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "ACCTMAST.ACCT_NO",
+      "baseline_correct": false
+    },
+    {
+      "target": "account.opening_date",
+      "expected_source": [
+        "ACCTMAST.OPN_DT"
+      ],
+      "proposed_source": [
+        "ACCTMAST.OPN_DT"
+      ],
+      "expected_transform": "parse_date",
+      "proposed_transform": "parse_date",
+      "confidence": 0.92,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "ACCTMAST.OPN_DT",
+      "baseline_correct": true
+    },
+    {
+      "target": "account.account_status",
+      "expected_source": [
+        "ACCTMAST.STAT_CD"
+      ],
+      "proposed_source": [
+        "ACCTMAST.STAT_CD"
+      ],
+      "expected_transform": "code_lookup",
+      "proposed_transform": "code_lookup",
+      "confidence": 0.8,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "ACCTMAST.ACCT_NO",
+      "baseline_correct": false
+    },
+    {
+      "target": "account.branch_code",
+      "expected_source": [
+        "ACCTMAST.BR_CD"
+      ],
+      "proposed_source": [
+        "ACCTMAST.BR_CD"
+      ],
+      "expected_transform": "format",
+      "proposed_transform": "format",
+      "confidence": 0.88,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "ACCTMAST.BR_CD",
+      "baseline_correct": true
+    },
+    {
+      "target": "loan.loan_id",
+      "expected_source": [
+        "LNMAST.LN_REF"
+      ],
+      "proposed_source": [
+        "LNMAST.LN_REF"
+      ],
+      "expected_transform": "normalize",
+      "proposed_transform": "normalize",
+      "confidence": 0.92,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "LNMAST.LN_PROD",
+      "baseline_correct": false
+    },
+    {
+      "target": "loan.customer_id",
+      "expected_source": [
+        "LNMAST.CUST_NO"
+      ],
+      "proposed_source": [
+        "LNMAST.CUST_NO"
+      ],
+      "expected_transform": "format",
+      "proposed_transform": "format",
+      "confidence": 0.93,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "LNMAST.CUST_NO",
+      "baseline_correct": true
+    },
+    {
+      "target": "loan.product_type",
+      "expected_source": [
+        "LNMAST.LN_PROD"
+      ],
+      "proposed_source": [
+        "LNMAST.LN_PROD"
+      ],
+      "expected_transform": "code_lookup",
+      "proposed_transform": "code_lookup",
+      "confidence": 0.9,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "LNMAST.LN_PROD",
+      "baseline_correct": true
+    },
+    {
+      "target": "loan.principal_amount",
+      "expected_source": [
+        "LNMAST.ORIG_AMT"
+      ],
+      "proposed_source": [
+        "LNMAST.ORIG_AMT"
+      ],
+      "expected_transform": "direct",
+      "proposed_transform": "direct",
+      "confidence": 0.93,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "LNMAST.OS_AMT",
+      "baseline_correct": false
+    },
+    {
+      "target": "loan.outstanding_balance",
+      "expected_source": [
+        "LNMAST.OS_AMT"
+      ],
+      "proposed_source": [
+        "LNMAST.OS_AMT"
+      ],
+      "expected_transform": "direct",
+      "proposed_transform": "direct",
+      "confidence": 0.92,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "LNMAST.CUST_NO",
+      "baseline_correct": false
+    },
+    {
+      "target": "loan.interest_rate",
+      "expected_source": [
+        "LNMAST.INT_RT"
+      ],
+      "proposed_source": [
+        "LNMAST.INT_RT"
+      ],
+      "expected_transform": "unit_conversion",
+      "proposed_transform": "unit_conversion",
+      "confidence": 0.93,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "LNMAST.INT_RT",
+      "baseline_correct": true
+    },
+    {
+      "target": "loan.currency",
+      "expected_source": [
+        "LNMAST.CCY_CD"
+      ],
+      "proposed_source": [
+        "LNMAST.CCY_CD"
+      ],
+      "expected_transform": "code_lookup",
+      "proposed_transform": "code_lookup",
+      "confidence": 0.9,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "LNMAST.CCY_CD",
+      "baseline_correct": true
+    },
+    {
+      "target": "loan.start_date",
+      "expected_source": [
+        "LNMAST.DISB_DT"
+      ],
+      "proposed_source": [
+        "LNMAST.DISB_DT"
+      ],
+      "expected_transform": "parse_date",
+      "proposed_transform": "parse_date",
+      "confidence": 0.93,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "LNMAST.OS_AMT",
+      "baseline_correct": false
+    },
+    {
+      "target": "loan.maturity_date",
+      "expected_source": [
+        "LNMAST.DISB_DT",
+        "LNMAST.TENOR_MTHS"
+      ],
+      "proposed_source": [
+        "LNMAST.DISB_DT",
+        "LNMAST.TENOR_MTHS"
+      ],
+      "expected_transform": "derived",
+      "proposed_transform": "derived",
+      "confidence": 0.8,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "LNMAST.ORIG_AMT",
+      "baseline_correct": false
+    },
+    {
+      "target": "loan.loan_status",
+      "expected_source": [
+        "LNMAST.WO_FLG",
+        "LNMAST.OS_AMT",
+        "LNMAST.DPD"
+      ],
+      "proposed_source": [
+        "LNMAST.WO_FLG",
+        "LNMAST.OS_AMT",
+        "LNMAST.DPD"
+      ],
+      "expected_transform": "derived",
+      "proposed_transform": "derived",
+      "confidence": 0.85,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "LNMAST.OS_AMT",
+      "baseline_correct": false
+    },
+    {
+      "target": "transaction.transaction_id",
+      "expected_source": [
+        "TXNHIST.TXN_SEQ"
+      ],
+      "proposed_source": [
+        "TXNHIST.TXN_SEQ"
+      ],
+      "expected_transform": "cast",
+      "proposed_transform": "cast",
+      "confidence": 0.95,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "TXNHIST.TXN_CD",
+      "baseline_correct": false
+    },
+    {
+      "target": "transaction.account_id",
+      "expected_source": [
+        "TXNHIST.ACCT_NO"
+      ],
+      "proposed_source": [
+        "TXNHIST.ACCT_NO"
+      ],
+      "expected_transform": "cast",
+      "proposed_transform": "cast",
+      "confidence": 0.96,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "TXNHIST.CCY",
+      "baseline_correct": false
+    },
+    {
+      "target": "transaction.booking_date",
+      "expected_source": [
+        "TXNHIST.POST_DT"
+      ],
+      "proposed_source": [
+        "TXNHIST.POST_DT"
+      ],
+      "expected_transform": "parse_date",
+      "proposed_transform": "parse_date",
+      "confidence": 0.95,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "TXNHIST.TXN_AMT",
+      "baseline_correct": false
+    },
+    {
+      "target": "transaction.value_date",
+      "expected_source": [
+        "TXNHIST.VAL_DT",
+        "TXNHIST.POST_DT"
+      ],
+      "proposed_source": [
+        "TXNHIST.VAL_DT",
+        "TXNHIST.POST_DT"
+      ],
+      "expected_transform": "derived",
+      "proposed_transform": "parse_date",
+      "confidence": 0.92,
+      "source_correct": true,
+      "transform_agrees": false,
+      "flagged": false,
+      "baseline_source": "TXNHIST.VAL_DT",
+      "baseline_correct": false
+    },
+    {
+      "target": "transaction.amount",
+      "expected_source": [
+        "TXNHIST.TXN_AMT"
+      ],
+      "proposed_source": [
+        "TXNHIST.TXN_AMT"
+      ],
+      "expected_transform": "derived",
+      "proposed_transform": "derived",
+      "confidence": 0.93,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "TXNHIST.TXN_AMT",
+      "baseline_correct": true
+    },
+    {
+      "target": "transaction.direction",
+      "expected_source": [
+        "TXNHIST.TXN_AMT"
+      ],
+      "proposed_source": [
+        "TXNHIST.TXN_AMT"
+      ],
+      "expected_transform": "derived",
+      "proposed_transform": "derived",
+      "confidence": 0.93,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "TXNHIST.TXN_CD",
+      "baseline_correct": false
+    },
+    {
+      "target": "transaction.currency",
+      "expected_source": [
+        "TXNHIST.CCY"
+      ],
+      "proposed_source": [
+        "TXNHIST.CCY"
+      ],
+      "expected_transform": "direct",
+      "proposed_transform": "normalize",
+      "confidence": 0.93,
+      "source_correct": true,
+      "transform_agrees": false,
+      "flagged": false,
+      "baseline_source": "TXNHIST.CCY",
+      "baseline_correct": true
+    },
+    {
+      "target": "transaction.transaction_type",
+      "expected_source": [
+        "TXNHIST.TXN_CD"
+      ],
+      "proposed_source": [
+        "TXNHIST.TXN_CD"
+      ],
+      "expected_transform": "code_lookup",
+      "proposed_transform": "code_lookup",
+      "confidence": 0.92,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "TXNHIST.ACCT_NO",
+      "baseline_correct": false
+    },
+    {
+      "target": "transaction.narrative",
+      "expected_source": [
+        "TXNHIST.NARR1",
+        "TXNHIST.NARR2"
+      ],
+      "proposed_source": [
+        "TXNHIST.NARR1",
+        "TXNHIST.NARR2"
+      ],
+      "expected_transform": "derived",
+      "proposed_transform": "derived",
+      "confidence": 0.88,
+      "source_correct": true,
+      "transform_agrees": true,
+      "flagged": false,
+      "baseline_source": "TXNHIST.NARR1",
+      "baseline_correct": false
+    }
+  ]
+}

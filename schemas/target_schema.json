@@ -1,0 +1,317 @@
+{
+  "system": "Target core banking platform (simplified, T24-style data model)",
+  "conventions": {
+    "dates": "ISO DATE type",
+    "amounts": "Major currency units (e.g. dollars, not cents), DECIMAL(18,2)",
+    "currency": "ISO 4217 alphabetic code, uppercase (USD, AED, ...)",
+    "country": "ISO 3166-1 alpha-2 code, uppercase (US, PK, ...)",
+    "names": "Title Case",
+    "email": "lowercase",
+    "phone": "E.164, e.g. +13125551234"
+  },
+  "tables": {
+    "customer": {
+      "description": "One row per unique retail customer.",
+      "primary_key": "customer_id",
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "Unique customer ID: 'CU' followed by the 6-digit customer number"
+        },
+        {
+          "name": "first_name",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "Given name, Title Case"
+        },
+        {
+          "name": "last_name",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "Family name, Title Case"
+        },
+        {
+          "name": "date_of_birth",
+          "type": "DATE",
+          "nullable": true,
+          "description": "Date of birth"
+        },
+        {
+          "name": "gender",
+          "type": "VARCHAR",
+          "nullable": false,
+          "allowed_values": [
+            "M",
+            "F",
+            "O"
+          ],
+          "description": "Gender code"
+        },
+        {
+          "name": "nationality",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "Nationality, ISO 3166-1 alpha-2"
+        },
+        {
+          "name": "residence_country",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "Country of residence, ISO 3166-1 alpha-2"
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR",
+          "nullable": true,
+          "description": "Primary email, lowercase"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "Primary phone, E.164"
+        },
+        {
+          "name": "kyc_status",
+          "type": "VARCHAR",
+          "nullable": false,
+          "allowed_values": [
+            "VERIFIED",
+            "PENDING",
+            "EXPIRED"
+          ],
+          "description": "Know-your-customer status"
+        },
+        {
+          "name": "onboarding_date",
+          "type": "DATE",
+          "nullable": false,
+          "description": "Date the customer relationship started"
+        },
+        {
+          "name": "branch_code",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "Home branch: 'BR' + 3-digit branch number"
+        }
+      ]
+    },
+    "account": {
+      "description": "Deposit accounts (current, savings, term deposit).",
+      "primary_key": "account_id",
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "Account number as text"
+        },
+        {
+          "name": "customer_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "Owning customer, FK to customer.customer_id",
+          "references": "customer.customer_id"
+        },
+        {
+          "name": "product_category",
+          "type": "VARCHAR",
+          "nullable": false,
+          "allowed_values": [
+            "CURRENT",
+            "SAVINGS",
+            "TERM_DEPOSIT"
+          ],
+          "description": "Account product category"
+        },
+        {
+          "name": "currency",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "Account currency, ISO 4217 alphabetic"
+        },
+        {
+          "name": "working_balance",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "description": "Current balance in major currency units; negative means overdrawn"
+        },
+        {
+          "name": "opening_date",
+          "type": "DATE",
+          "nullable": false,
+          "description": "Date the account was opened"
+        },
+        {
+          "name": "account_status",
+          "type": "VARCHAR",
+          "nullable": false,
+          "allowed_values": [
+            "ACTIVE",
+            "DORMANT",
+            "CLOSED"
+          ],
+          "description": "Account status"
+        },
+        {
+          "name": "branch_code",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "Servicing branch: 'BR' + 3-digit branch number"
+        }
+      ]
+    },
+    "loan": {
+      "description": "Retail lending arrangements.",
+      "primary_key": "loan_id",
+      "columns": [
+        {
+          "name": "loan_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "Loan reference"
+        },
+        {
+          "name": "customer_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "Borrower, FK to customer.customer_id",
+          "references": "customer.customer_id"
+        },
+        {
+          "name": "product_type",
+          "type": "VARCHAR",
+          "nullable": false,
+          "allowed_values": [
+            "PERSONAL",
+            "MORTGAGE",
+            "AUTO"
+          ],
+          "description": "Loan product"
+        },
+        {
+          "name": "principal_amount",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "description": "Original disbursed amount, major units"
+        },
+        {
+          "name": "outstanding_balance",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "description": "Remaining principal owed, major units"
+        },
+        {
+          "name": "interest_rate",
+          "type": "DECIMAL(9,4)",
+          "nullable": false,
+          "description": "Annual interest rate as a percentage, e.g. 7.25 means 7.25%"
+        },
+        {
+          "name": "currency",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "Loan currency, ISO 4217 alphabetic"
+        },
+        {
+          "name": "start_date",
+          "type": "DATE",
+          "nullable": false,
+          "description": "Disbursement date"
+        },
+        {
+          "name": "maturity_date",
+          "type": "DATE",
+          "nullable": false,
+          "description": "Final repayment date"
+        },
+        {
+          "name": "loan_status",
+          "type": "VARCHAR",
+          "nullable": false,
+          "allowed_values": [
+            "CURRENT",
+            "OVERDUE",
+            "WRITTEN_OFF",
+            "CLOSED"
+          ],
+          "description": "Repayment status"
+        }
+      ]
+    },
+    "transaction": {
+      "description": "Posted account transactions (statement entries).",
+      "primary_key": "transaction_id",
+      "columns": [
+        {
+          "name": "transaction_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "Unique transaction ID as text"
+        },
+        {
+          "name": "account_id",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "FK to account.account_id",
+          "references": "account.account_id"
+        },
+        {
+          "name": "booking_date",
+          "type": "DATE",
+          "nullable": false,
+          "description": "Date posted to the ledger"
+        },
+        {
+          "name": "value_date",
+          "type": "DATE",
+          "nullable": false,
+          "description": "Date funds take effect; equals booking_date when not specified"
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(18,2)",
+          "nullable": false,
+          "description": "Absolute transaction amount, always positive, major units"
+        },
+        {
+          "name": "direction",
+          "type": "VARCHAR",
+          "nullable": false,
+          "allowed_values": [
+            "DEBIT",
+            "CREDIT"
+          ],
+          "description": "DEBIT = money out of the account, CREDIT = money in"
+        },
+        {
+          "name": "currency",
+          "type": "VARCHAR",
+          "nullable": false,
+          "description": "Transaction currency, ISO 4217 alphabetic"
+        },
+        {
+          "name": "transaction_type",
+          "type": "VARCHAR",
+          "nullable": false,
+          "allowed_values": [
+            "TRANSFER",
+            "CASH",
+            "CARD",
+            "FEE",
+            "INTEREST"
+          ],
+          "description": "Transaction category"
+        },
+        {
+          "name": "narrative",
+          "type": "VARCHAR",
+          "nullable": true,
+          "description": "Full free-text description"
+        }
+      ]
+    }
+  }
+}
